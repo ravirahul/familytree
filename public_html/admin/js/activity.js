@@ -30,7 +30,7 @@ function loadActivity(reset) {
         })
         .catch(function(e) {
             console.error('Activity load error:', e);
-            if (list) list.innerHTML = '<div class="alert alert-error">Failed to load activity log.</div>';
+            if (list) list.innerHTML = `<div class="alert alert-error">${ftT("Failed to load activity log.")}</div>`;
         });
 }
 
@@ -43,7 +43,7 @@ function renderActivityList(rows) {
     if (!list) return;
 
     if (!rows.length) {
-        list.innerHTML = '<div class="empty-state"><div class="empty-emoji"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div><h3>No activity found</h3><p>Actions will appear here as you use the admin panel.</p></div>';
+        list.innerHTML = `<div class="empty-state"><div class="empty-emoji"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div><h3>${ftT("No activity found")}</h3><p>${ftT("Actions will appear here as you use the admin panel.")}</p></div>`;
         return;
     }
 

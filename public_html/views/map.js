@@ -16,7 +16,7 @@ class MapView extends FamilyTreeController {
     this.updateStats();
     const root = document.getElementById('tree-root');
     root.innerHTML = '<div id="ftMap" class="ft-map"></div>';
-    if (typeof L === 'undefined') { uiUtils.showError(root, 'Map library failed to load. Check your connection and refresh.'); return false; }
+    if (typeof L === 'undefined') { uiUtils.showError(root, ftT("Map library failed to load. Check your connection and refresh.")); return false; }
 
     this.map = L.map('ftMap', { worldCopyJump: true, zoomControl: true }).setView([22, 78], 4);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -49,7 +49,7 @@ class MapView extends FamilyTreeController {
   }
 
   async loadCoords(attempt = 0) {
-    this.status('Locating places…');
+    this.status(ftT("Locating places…"));
     try {
       const r = await fetch('/api-geo.php?tree=' + encodeURIComponent(window.FT_TREE_SLUG || ''));
       const j = await r.json();
@@ -141,7 +141,7 @@ class MapView extends FamilyTreeController {
     const groups = this.groups();
     const bounds = [], focusBounds = [], markers = [], matched = new Set();
     let unresolved = 0;
-    const kindLabel = { current: 'lives here', birth: 'born here', death: 'passed away here' };
+    const kindLabel = { current: 'lives here', birth: 'born here', death: ftT("passed away here") };
     const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     groups.forEach((people, place) => {

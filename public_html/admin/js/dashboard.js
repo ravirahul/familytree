@@ -45,7 +45,7 @@ function renderDashActivity(items) {
     if (!el) return;
 
     if (!items.length) {
-        el.innerHTML = '<div class="empty-state"><div class="empty-emoji"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div><p>No activity recorded yet.</p></div>';
+        el.innerHTML = `<div class="empty-state"><div class="empty-emoji"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div><p>${ftT("No activity recorded yet.")}</p></div>`;
         return;
     }
 
@@ -62,13 +62,13 @@ function renderDashEvents(items) {
     if (!el) return;
 
     if (!items.length) {
-        el.innerHTML = '<div class="empty-state"><div class="empty-emoji"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p>No upcoming events in the next 30 days.</p></div>';
+        el.innerHTML = `<div class="empty-state"><div class="empty-emoji"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p>${ftT("No upcoming events in the next 30 days.")}</p></div>`;
         return;
     }
 
     var html = '<div class="event-list">';
     items.forEach(function(ev) {
-        var daysText = ev.days_left === 0 ? 'Today!' : (ev.days_left === 1 ? 'Tomorrow' : 'in ' + ev.days_left + 'd');
+        var daysText = ev.days_left === 0 ? ftT("Today!") : (ev.days_left === 1 ? ftT("Tomorrow") : 'in ' + ev.days_left + 'd');
         html += '<div class="event-item">' +
             '<div class="event-date-box">' +
                 '<span class="event-day">' + ev.day + '</span>' +
@@ -88,7 +88,7 @@ function renderDashEvents(items) {
 function renderDashUsage(stats) {
     var el = document.getElementById('dashUsage');
     if (!el) return;
-    el.innerHTML = [['Members', stats.members || 0], ['Users', stats.users || 0]].map(function(r) {
+    el.innerHTML = [[ftT("Members"), stats.members || 0], [ftT("Users"), stats.users || 0]].map(function(r) {
         return '<div class="usage-row"><div class="usage-meta"><span class="usage-label">' + r[0] + '</span><span class="usage-count">' + r[1] + '</span></div></div>';
     }).join('');
 }
@@ -130,15 +130,15 @@ function buildActivityItem(item) {
 
 function formatAction(action) {
     var map = {
-        member_add:    'added a member',
-        member_update: 'updated a member',
-        member_delete: 'deleted a member',
-        user_add:      'added a user',
-        user_update:   'updated a user',
-        user_delete:   'deleted a user',
-        media_upload:  'uploaded media',
+        member_add:    ftT("added a member"),
+        member_update: ftT("updated a member"),
+        member_delete: ftT("deleted a member"),
+        user_add:      ftT("added a user"),
+        user_update:   ftT("updated a user"),
+        user_delete:   ftT("deleted a user"),
+        media_upload:  ftT("uploaded media"),
         login:         'logged in',
-        settings_save: 'saved settings',
+        settings_save: ftT("saved settings"),
     };
     return map[action] || action.replace(/_/g, ' ');
 }
@@ -149,7 +149,7 @@ function formatTime(ts) {
     if (isNaN(d)) d = new Date(ts);
     var now = new Date();
     var diff = Math.floor((now - d) / 1000);
-    if (diff < 60)   return 'Just now';
+    if (diff < 60)   return ftT("Just now");
     if (diff < 3600) return Math.floor(diff/60) + 'm ago';
     if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
     if (diff < 604800) return Math.floor(diff/86400) + 'd ago';

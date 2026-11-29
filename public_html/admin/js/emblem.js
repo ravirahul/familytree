@@ -16,8 +16,8 @@ function emRender() {
   document.getElementById('emColorHex').value = _em.color;
   const prev = document.getElementById('emPreview');
   if (_em.kind === 'builtin') prev.innerHTML = ftEmblemSvg(_em.id, _em.color, 96);
-  else if (_em.kind === 'upload' && _em.url) prev.innerHTML = `<img src="${_em.url}" alt="Family emblem">`;
-  else prev.innerHTML = `<span class="em-none">No emblem</span>`;
+  else if (_em.kind === 'upload' && _em.url) prev.innerHTML = `<img src="${_em.url}" alt="${ftT("Family emblem")}">`;
+  else prev.innerHTML = `<span class="em-none">${ftT("No emblem")}</span>`;
   document.getElementById('emUploadWrap').classList.toggle('on', _em.kind === 'upload');
   document.getElementById('emRemove').style.display = _em.kind === 'none' ? 'none' : '';
   if (typeof cvRender === 'function') cvRender();
@@ -38,7 +38,7 @@ async function emUpload(input) {
 }
 function emMsg(t, ok) { const el = document.getElementById('emMsg'); el.textContent = t; el.className = 'dh-msg ' + (ok === true ? 'ok' : ok === false ? 'bad' : ''); }
 async function emSave() {
-  emMsg('Saving…', null);
+  emMsg(ftT("Saving…"), null);
   const r = await csrfFetch('settings-api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: { emblem: { kind: _em.kind, id: _em.id, color: _em.color } } }) });
   const d = await r.json();
   if (d.error) return emMsg(d.error, false);
@@ -133,7 +133,7 @@ function lkRender() {
 }
 function lkPick(id) { _look = id; lkRender(); }
 async function lkSave() {
-  const el = document.getElementById('lkMsg'); el.className = 'dh-msg'; el.textContent = 'Saving…';
+  const el = document.getElementById('lkMsg'); el.className = 'dh-msg'; el.textContent = ftT("Saving…");
   const d = await csrfFetch('settings-api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: { theme: _look, hindu_calendar: !!document.getElementById('lkHindu')?.checked } }) }).then(r => r.json()).catch(e => ({ error: e.message }));
   if (d.error) { el.className = 'dh-msg bad'; el.textContent = d.error; return; }
   _look = d.settings.theme; lkRender();

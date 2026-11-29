@@ -188,7 +188,7 @@ function renderMediaDetail() {
     // Header
     const titleEl = document.getElementById('mediaFormTitle');
     const subEl = document.getElementById('mediaFormSubtitle');
-    if (titleEl) titleEl.textContent = 'Photo details';
+    if (titleEl) titleEl.textContent = ftT("Photo details");
     if (subEl) subEl.textContent = 'ID: ' + m.id;
 
     // View wrappers

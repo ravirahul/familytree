@@ -17,7 +17,7 @@ class MemoriesView extends FamilyTreeController {
     if (!ok) return false;
     this.updateStats();
     this.root = document.getElementById('tree-root');
-    uiUtils.showLoading(this.root, 'Opening the memory book…');
+    uiUtils.showLoading(this.root, ftT("Opening the memory book…"));
     try {
       const r = await fetch('/api-media.php?tree=' + encodeURIComponent(window.FT_TREE_SLUG || ''));
       this.media = await r.json();
@@ -149,17 +149,17 @@ class MemoriesView extends FamilyTreeController {
     const countText = `${items.length} of ${total} ${total === 1 ? 'memory' : 'memories'}`;
     if (this.live) this.live.textContent = this.q ? (items.length ? `${countText} match "${this.rawQ}"` : `No memories match "${this.rawQ}"`) : '';
     if (!items.length && this.q && total) {
-      this.root.innerHTML = `<div class="ev-empty mem-search-empty"><h3>No memories match “${this.esc(this.rawQ)}”</h3><p>Search looks at captions and the names of the people tagged${this.type !== 'all' || this.person ? ', within the type and person you picked' : ''}.</p><button type="button" class="btn btn-soft btn-sm mem-search-clear" style="margin-top:14px">Clear search</button></div>`;
+      this.root.innerHTML = `<div class="ev-empty mem-search-empty"><h3>No memories match “${this.esc(this.rawQ)}”</h3><p>Search looks at captions and the names of the people tagged${this.type !== 'all' || this.person ? ', within the type and person you picked' : ''}.</p><button type="button" class="btn btn-soft btn-sm mem-search-clear" style="margin-top:14px">${ftT("Clear search")}</button></div>`;
       this.root.querySelector('.mem-search-clear').addEventListener('click', () => this.clearSearch());
       return;
     }
     if (!items.length) {
       const guest = !window.FT_CAN_EDIT;
-      this.root.innerHTML = `<div class="ev-empty"><h3>${this.media.length ? 'Nothing matches this filter' : 'The memory book is empty'}</h3><p>${
-        this.media.length ? 'Try another type or person.' :
-        guest ? 'This family has not shared any memories publicly yet.' :
+      this.root.innerHTML = `<div class="ev-empty"><h3>${this.media.length ? ftT("Nothing matches this filter") : ftT("The memory book is empty")}</h3><p>${
+        this.media.length ? ftT("Try another type or person.") :
+        guest ? ftT("This family has not shared any memories publicly yet.") :
         'Upload photos, videos and voice notes from Admin → Photos, tag the people in them, and they appear here. Set Photos to Public in Privacy settings for guests to see them.'}</p>${
-        !guest ? `<a class="btn btn-cta btn-sm" href="/admin/photos.php" style="margin-top:14px">${ICONS.plus} Add a memory</a>` : ''}</div>`;
+        !guest ? `<a class="btn btn-cta btn-sm" href="/admin/photos.php" style="margin-top:14px">${ICONS.plus} ${ftT("Add a memory")}</a>` : ''}</div>`;
       return;
     }
     const n = t => this.media.filter(m => m.type === t).length;
@@ -170,17 +170,17 @@ class MemoriesView extends FamilyTreeController {
             <span>${ICONS.image}<b>${n('image')}</b> photos</span>
             ${n('video') ? `<span>${ICONS.video}<b>${n('video')}</b> videos</span>` : ''}
             ${n('audio') ? `<span>${ICONS.mic}<b>${n('audio')}</b> voice notes</span>` : ''}
-            ${filtered ? `<span class="mem-match">Showing <b>${items.length}</b> of ${total}${this.q ? ` for “${this.esc(this.rawQ)}”` : ''}${this.q ? ' <button type="button" class="mem-search-clear">Clear</button>' : ''}</span>` : ''}
+            ${filtered ? `<span class="mem-match">Showing <b>${items.length}</b> of ${total}${this.q ? ` for “${this.esc(this.rawQ)}”` : ''}${this.q ? ` <button type="button" class="mem-search-clear">${ftT("Clear")}</button>` : ''}</span>` : ''}
           </div>
-          ${window.FT_CAN_EDIT ? `<a class="btn btn-cta btn-sm" href="/admin/photos.php">${ICONS.plus} Add a memory</a>` : ''}
+          ${window.FT_CAN_EDIT ? `<a class="btn btn-cta btn-sm" href="/admin/photos.php">${ICONS.plus} ${ftT("Add a memory")}</a>` : ''}
         </div>
         <div class="mem-wall">${items.map((m, i) => this.card(m, i)).join('')}</div>
       </div>
-      <div class="mem-lightbox" id="memLightbox" hidden role="dialog" aria-modal="true" aria-label="Memory">
-        <button type="button" class="mem-lb-close" aria-label="Close">${ICONS.close}</button>
-        <button type="button" class="mem-lb-nav mem-lb-prev" aria-label="Previous">${ICONS.chevronLeft}</button>
+      <div class="mem-lightbox" id="memLightbox" hidden role="dialog" aria-modal="true" aria-label="${ftT("Memory")}">
+        <button type="button" class="mem-lb-close" aria-label="${ftT("Close")}">${ICONS.close}</button>
+        <button type="button" class="mem-lb-nav mem-lb-prev" aria-label="${ftT("Previous")}">${ICONS.chevronLeft}</button>
         <figure><div class="mem-lb-media"></div><figcaption class="mem-lb-cap"></figcaption></figure>
-        <button type="button" class="mem-lb-nav mem-lb-next" aria-label="Next">${ICONS.chevronRight}</button>
+        <button type="button" class="mem-lb-nav mem-lb-next" aria-label="${ftT("Next")}">${ICONS.chevronRight}</button>
       </div>`;
 
     const clr = this.root.querySelector('.mem-search-clear');

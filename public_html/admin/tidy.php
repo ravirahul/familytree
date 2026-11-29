@@ -3,16 +3,18 @@
  * admin/tidy.php - "Tidy up": possible duplicates, the bin, and the history of changes with Undo.
  * Included by admin/index.php; data from tidy-api.php via js/tidy.js.
  */
+
+require_once __DIR__ . '/../includes/i18n.php';
 ?>
 <div class="page-title-bar" style="margin-bottom:16px;">
-    <h2>Tidy up</h2>
+    <h2><?= ft_e('Tidy up') ?></h2>
 </div>
-<p class="td-lede">Fix the tree as more relatives edit it: merge people entered twice, bring back someone deleted by mistake, and undo any change.</p>
+<p class="td-lede"><?= ft_e('Fix the tree as more relatives edit it: merge people entered twice, bring back someone deleted by mistake, and undo any change.') ?></p>
 
-<div class="td-tabs" role="tablist" aria-label="Tidy up">
-    <button type="button" class="td-tab active" role="tab" aria-selected="true" data-tab="dups">Possible duplicates <span class="td-count" id="tdDupCount"></span></button>
-    <button type="button" class="td-tab" role="tab" aria-selected="false" data-tab="bin">Bin <span class="td-count" id="tdBinCount"></span></button>
-    <button type="button" class="td-tab" role="tab" aria-selected="false" data-tab="history">History</button>
+<div class="td-tabs" role="tablist" aria-label="<?= ft_e('Tidy up') ?>">
+    <button type="button" class="td-tab active" role="tab" aria-selected="true" data-tab="dups"><?= ft_e('Possible duplicates') ?> <span class="td-count" id="tdDupCount"></span></button>
+    <button type="button" class="td-tab" role="tab" aria-selected="false" data-tab="bin"><?= ft_e('Bin') ?> <span class="td-count" id="tdBinCount"></span></button>
+    <button type="button" class="td-tab" role="tab" aria-selected="false" data-tab="history"><?= ft_e('History') ?></button>
 </div>
 
 <section class="td-panel" id="tdDups" role="tabpanel" data-sk="cards" data-n="3"></section>

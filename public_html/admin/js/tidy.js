@@ -5,9 +5,9 @@
 const tdEsc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tdWhen = d => d ? new Date(String(d).replace(' ', 'T')).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
 const tdYear = d => d ? String(d).slice(0, 4) : '';
-const TD_LABELS = { name: 'Name', nickname: 'Nickname', gender: 'Gender', birth_date: 'Born', birth_location: 'Birthplace', death_date: 'Died', death_location: 'Place of death',
-  is_alive: 'Living', current_location: 'Lives in', img: 'Photo', insta_url: 'Instagram', fb_url: 'Facebook', anniversary_date: 'Anniversary', wiki: 'Biography',
-  fid: 'Father', mid: 'Mother', pids: 'Partners', extra: 'More details', is_private: 'Private', privacy_override: 'Privacy override' };
+const TD_LABELS = { name: ftT("Name"), nickname: ftT("Nickname"), gender: ftT("Gender"), birth_date: ftT("Born"), birth_location: ftT("Birthplace"), death_date: ftT("Died"), death_location: ftT("Place of death"),
+  is_alive: ftT("Living"), current_location: ftT("Lives in"), img: ftT("Photo"), insta_url: 'Instagram', fb_url: 'Facebook', anniversary_date: ftT("Anniversary"), wiki: 'Biography',
+  fid: ftT("Father"), mid: ftT("Mother"), pids: 'Partners', extra: 'More details', is_private: ftT("Private"), privacy_override: 'Privacy override' };
 let _tdPairs = [];
 let _tdFocusMember = null;
 

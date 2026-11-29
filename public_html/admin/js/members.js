@@ -33,6 +33,7 @@ function applyFilters() {
             m.name || '',
             m.nickname || '',
             m.gender || '',
+            ftValueLabel(m.gender),
             father || '',
             mother || '',
             partner || ''
@@ -83,8 +84,8 @@ function renderTable() {
             ? m.pids.map(pid => byId[pid]?.name || pid).join(', ')
             : (m.pids ? (byId[m.pids]?.name || m.pids) : '');
         const statusBadge = m.is_alive
-            ? '<span class="badge alive-badge">Alive</span>'
-            : '<span class="badge dead-badge">Deceased</span>';
+            ? `<span class="badge alive-badge">${ftT("Alive")}</span>`
+            : `<span class="badge dead-badge">${ftT("Deceased")}</span>`;
         const wikiText = m.wiki || '';
         const wikiPreview = wikiText.length > 30 ? wikiText.substring(0, 30) + '...' : wikiText;
         const thumbUrl = m.img || '';
@@ -97,7 +98,7 @@ function renderTable() {
             <td>${thumbHtml}</td>
             <td>${m.name || ''}</td>
             <td>${m.nickname || ''}</td>
-            <td>${m.gender || ''}</td>
+            <td>${ftValueLabel(m.gender)}</td>
             <td>${statusBadge}</td>
             <td>${father || ''}</td>
             <td>${mother || ''}</td>
@@ -105,7 +106,7 @@ function renderTable() {
             <td title="${(wikiText || '').replace(/"/g, '&quot;')}">${wikiPreview}</td>
         </tr>`;
     }).join('') + (rows.length > tableLimit
-        ? `<tr class="table-more"><td colspan="10" style="text-align:center;"><button type="button" class="btn btn-ghost" data-more>Show ${Math.min(TABLE_PAGE, rows.length - tableLimit)} more · ${rows.length - tableLimit} not shown</button></td></tr>`
+        ? `<tr class="table-more"><td colspan="10" style="text-align:center;"><button type="button" class="btn btn-ghost" data-more>${ftT("Show")} ${Math.min(TABLE_PAGE, rows.length - tableLimit)} more · ${rows.length - tableLimit} not shown</button></td></tr>`
         : '');
     tbody.onclick = (e) => {
         if (e.target.closest('[data-more]')) { tableLimit += TABLE_PAGE; renderTable(); return; }
@@ -117,7 +118,7 @@ function renderTable() {
 }
 
 function getPartnerOptionsHtml(excludeId = null) {
-    let html = '<option value="">None</option>';
+    let html = `<option value="">${ftT("None")}</option>`;
     members.forEach(m => {
         if (excludeId && String(m.id) === String(excludeId)) return;
         const baseName = m.name || '';
@@ -147,7 +148,7 @@ function addSpouseSelect(selectedId = '') {
     remBtn.className = 'btn btn-ghost';
     remBtn.style.cssText = 'flex:none;padding:4px 8px;font-size:12px;color:var(--red);border-color:color-mix(in srgb,var(--red) 30%,transparent);';
     remBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-    remBtn.title = 'Remove spouse';
+    remBtn.title = ftT("Remove spouse");
     remBtn.onclick = () => {
         row.remove();
         if (container.children.length === 0) {
@@ -186,7 +187,7 @@ function fillDropdowns() {
         fillDropdowns._for = members; fillDropdowns._n = members.length;
         const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         // build each list as one string: `innerHTML +=` per option re-parsed the whole list every time (O(n²))
-        let fathers = '<option value="">None</option>', mothers = fathers;
+        let fathers = `<option value="">${ftT("None")}</option>`, mothers = fathers;
         members.forEach(m => {
             const label = `${esc(m.name)}${m.nickname ? ` (${esc(m.nickname)})` : ''} [${m.id}]`;
             const opt = `<option value="${m.id}">${label}</option>`;
@@ -254,7 +255,7 @@ function setFormHeader(m) {
 
     if (!m || !m.id) {
         avatar.style.display = 'none';
-        titleEl.innerHTML = 'Add <span style="font-weight:600;">Member</span>';
+        titleEl.textContent = ftT("Add Member");
         subEl.textContent = '';
         return;
     }
@@ -264,7 +265,7 @@ function setFormHeader(m) {
     const displayName = `${fullName}${nickPart}`.trim();
 
     titleEl.innerHTML =
-        `<span style="font-size:12px;font-weight:400;color:var(--text-muted);">Edit</span> ` +
+        `<span style="font-size:12px;font-weight:400;color:var(--text-muted);">${ftT("Edit")}</span> ` +
         `<span style="font-weight:600;">${displayName || 'member'}</span>`;
 
     subEl.textContent = 'ID: ' + m.id;
@@ -396,7 +397,7 @@ async function saveMember(e) {
     const wikiEl = document.getElementById('wiki');
     const wiki = wikiEl ? wikiEl.value.trim() : '';
     if (wiki.length > 750) {
-        alert('Wiki biography must be 750 characters or less.');
+        alert(ftT("Wiki biography must be 750 characters or less."));
         return;
     }
 
@@ -448,17 +449,17 @@ async function saveMember(e) {
         } else {
             editMember(id);
         }
-        alert(id ? 'Member updated successfully!' : 'Member created successfully!');
+        alert(id ? ftT("Member updated successfully!") : ftT("Member created successfully!"));
     } catch (err) {
         console.error('Save error', err);
-        alert('Save failed.');
+        alert(ftT("Save failed."));
     }
 }
 
 async function deleteMember() {
     const id = document.getElementById('memberId')?.value || '';
     if (!id) return;
-    if (!confirm('Delete this member? This cannot be undone.')) return;
+    if (!confirm(ftT("Delete this member? This cannot be undone."))) return;
 
     try {
         const res = await csrfFetch('admin-api.php?id=' + encodeURIComponent(id), {
@@ -471,10 +472,10 @@ async function deleteMember() {
         }
         await fetchMembers();
         startNew();
-        alert('Member deleted successfully.');
+        alert(ftT("Member deleted successfully."));
     } catch (err) {
         console.error('Delete error', err);
-        alert('Delete failed.');
+        alert(ftT("Delete failed."));
     }
 }
 

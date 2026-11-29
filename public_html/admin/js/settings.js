@@ -4,15 +4,15 @@
  */
 
 const FIELD_LABELS = {
-    birth_date:       'Date of Birth',
-    birth_location:   'Birth Location',
-    death_date:       'Death Date',
-    death_location:   'Death Location',
-    current_location: 'Current Location',
-    social_media:     'Social Media (Instagram / Facebook)',
-    photos:           'Photos',
-    bio:              'Biography / Wiki',
-    anniversary_date: 'Marriage Anniversary',
+    birth_date:       ftT("Date of Birth"),
+    birth_location:   ftT("Birth Location"),
+    death_date:       ftT("Death Date"),
+    death_location:   ftT("Death Location"),
+    current_location: ftT("Current Location"),
+    social_media:     ftT("Social Media (Instagram / Facebook)"),
+    photos:           ftT("Photos"),
+    bio:              ftT("Biography / Wiki"),
+    anniversary_date: ftT("Marriage Anniversary"),
 };
 
 // Fields auto-protected for living people (shown with a lock badge)
@@ -56,13 +56,13 @@ function renderFieldPrivacyTable(settings) {
         const current  = settings[key] || 'members';
         const isLiving = LIVING_PROTECTED.includes(key);
         const lockBadge = isLiving
-            ? '<span title="Auto-protected for living members" style="display:inline-flex;align-items:center;gap:3px;margin-left:5px;font-size:11px;color:var(--brass-ink);background:var(--brass-soft);border:1px solid color-mix(in srgb,var(--brass) 28%,transparent);border-radius:4px;padding:1px 5px;vertical-align:middle;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>living</span>'
+            ? `<span title="${ftT("Auto-protected for living members")}" style="display:inline-flex;align-items:center;gap:3px;margin-left:5px;font-size:11px;color:var(--brass-ink);background:var(--brass-soft);border:1px solid color-mix(in srgb,var(--brass) 28%,transparent);border-radius:4px;padding:1px 5px;vertical-align:middle;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>${ftT("living")}</span>`
             : '';
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td>${label}${lockBadge}</td>
-            ${['public','members','private'].map(vis => `
+            ${['public',ftT("members"),'private'].map(vis => `
             <td>
                 <input type="radio"
                        name="fp_${key}"
@@ -98,7 +98,7 @@ async function savePrivacySettings() {
     const csrf     = csrfMeta ? csrfMeta.content : '';
 
     btn.disabled    = true;
-    btn.textContent = 'Saving…';
+    btn.textContent = ftT("Saving…");
     if (msg) msg.style.display = 'none';
 
     try {
@@ -118,10 +118,10 @@ async function savePrivacySettings() {
             alert('Save failed: ' + (data.error || 'Unknown error'));
         }
     } catch (err) {
-        alert('Network error saving settings.');
+        alert(ftT("Network error saving settings."));
         console.error(err);
     } finally {
         btn.disabled    = false;
-        btn.textContent = 'Save Settings';
+        btn.textContent = ftT("Save Settings");
     }
 }

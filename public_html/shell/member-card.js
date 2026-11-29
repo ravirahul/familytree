@@ -56,7 +56,7 @@ function setRowText(rowSpanId, value) {
 function setRowLabel(rowSpanId, count, one, many) {
   const span = document.getElementById(rowSpanId);
   const label = span && span.closest('.member-panel-row') && span.closest('.member-panel-row').querySelector('.mp-label');
-  if (label) label.textContent = count === 1 ? one : many;
+  if (label) label.textContent = ftT(count === 1 ? one : many);
 }
 
 function setRowHTML(rowSpanId, html) {
@@ -126,7 +126,7 @@ function openMemberPanel(member, relatives = {}) {
   if (father) {
     fatherHtml = `<button class="mp-link" data-rel-id="${father.id}" data-rel-type="father">${father.name}</button>`;
   } else if (canEdit) {
-    fatherHtml = `<button type="button" class="btn-mp-inline-add" data-qa-type="parent" data-qa-gender="male">+ Add Father</button>`;
+    fatherHtml = `<button type="button" class="btn-mp-inline-add" data-qa-type="parent" data-qa-gender="male">${ftT("+ Add Father")}</button>`;
   }
   setRowHTML('mpFather', fatherHtml);
   
@@ -135,7 +135,7 @@ function openMemberPanel(member, relatives = {}) {
   if (mother) {
     motherHtml = `<button class="mp-link" data-rel-id="${mother.id}" data-rel-type="mother">${mother.name}</button>`;
   } else if (canEdit) {
-    motherHtml = `<button type="button" class="btn-mp-inline-add" data-qa-type="parent" data-qa-gender="female">+ Add Mother</button>`;
+    motherHtml = `<button type="button" class="btn-mp-inline-add" data-qa-type="parent" data-qa-gender="female">${ftT("+ Add Mother")}</button>`;
   }
   setRowHTML('mpMother', motherHtml);
   
@@ -146,10 +146,10 @@ function openMemberPanel(member, relatives = {}) {
       ).join(' ')
     : '';
   if (canEdit) {
-    spouseHtml += ` <button type="button" class="btn-mp-inline-add" data-qa-type="spouse">+ Add</button>`;
+    spouseHtml += ` <button type="button" class="btn-mp-inline-add" data-qa-type="spouse">${ftT("+ Add")}</button>`;
   }
   setRowHTML('mpSpouses', spouseHtml.trim());
-  setRowLabel('mpSpouses', (spouses || []).length, 'Spouse', 'Spouses');
+  setRowLabel('mpSpouses', (spouses || []).length, ftT("Spouse"), ftT("Spouses"));
 
   // Children
   const childrenArr = children || [];
@@ -159,10 +159,10 @@ function openMemberPanel(member, relatives = {}) {
       ).join(' ')
     : '';
   if (canEdit) {
-    childrenHtml += ` <button type="button" class="btn-mp-inline-add" data-qa-type="child">+ Add</button>`;
+    childrenHtml += ` <button type="button" class="btn-mp-inline-add" data-qa-type="child">${ftT("+ Add")}</button>`;
   }
   setRowHTML('mpChildren', childrenHtml.trim());
-  setRowLabel('mpChildren', childrenArr.length, 'Child', 'Children');
+  setRowLabel('mpChildren', childrenArr.length, ftT("Child"), ftT("Children"));
 
   // Siblings
   const siblingsArr = siblings || [];
@@ -172,10 +172,10 @@ function openMemberPanel(member, relatives = {}) {
       ).join(' ')
     : '';
   if (canEdit) {
-    siblingsHtml += ` <button type="button" class="btn-mp-inline-add" data-qa-type="sibling">+ Add</button>`;
+    siblingsHtml += ` <button type="button" class="btn-mp-inline-add" data-qa-type="sibling">${ftT("+ Add")}</button>`;
   }
   setRowHTML('mpSiblings', siblingsHtml.trim());
-  setRowLabel('mpSiblings', siblingsArr.length, 'Sibling', 'Siblings');
+  setRowLabel('mpSiblings', siblingsArr.length, ftT("Sibling"), ftT("Siblings"));
 
   // Dates and places
   const dobRaw = member.birth_date || member.dob;
@@ -187,7 +187,7 @@ function openMemberPanel(member, relatives = {}) {
   setRowText('mpPob', clean(pob));
   
   // Gender
-  setRowText('mpGender', clean(member.gender));
+  setRowText('mpGender', clean(ftValueLabel(member.gender)));
   
   // Location (current)
   const loc = member.current_location || member.location;
@@ -237,7 +237,7 @@ function openMemberPanel(member, relatives = {}) {
       const html = wikiValue || wikiPreview || '';
       wikiSpan.innerHTML =
         `<span class="mp-wiki-text">${html}</span>` +
-        (html.length > 260 ? '<button type="button" class="mp-wiki-more">Read more</button>' : '');
+        (html.length > 260 ? `<button type="button" class="mp-wiki-more">${ftT("Read more")}</button>` : '');
     }
   }
   
@@ -303,7 +303,7 @@ function openMemberPanel(member, relatives = {}) {
 }
 
 /* ── "See in" row: open this person in another view, highlighted ───────────── */
-const FT_VIEWS = [['custom', 'Tree', 'tree'], ['events', 'Timeline', 'calendar'], ['map', 'Map', 'globe'], ['memories', 'Memories', 'book']];
+const FT_VIEWS = [['custom', ftT("Tree"), 'tree'], ['events', ftT("Timeline"), 'calendar'], ['map', ftT("Map"), 'globe'], ['memories', ftT("Memories"), 'book']];
 
 function ftViewHref(view, id) {
   const base = (window.FT_EMBED ? '/embed/' : '/tree/') + encodeURIComponent(window.FT_TREE_SLUG || '');
@@ -340,7 +340,7 @@ function ftRenderSeeIn(m) {
     const inner = `${ICONS[icon]}<span>${label}</span>${n !== null ? `<small data-count="${k}">${n === '' ? '<i class="sk sk-num" aria-hidden="true"></i>' : n}</small>` : ''}`;
     const empty = n === 0 ? ' is-empty' : '';
     return k === here
-      ? `<button type="button" class="mp-view is-here${empty}" data-focus-here="${m.id}" title="Highlight here">${inner}</button>`
+      ? `<button type="button" class="mp-view is-here${empty}" data-focus-here="${m.id}" title="${ftT("Highlight here")}">${inner}</button>`
       : `<a class="mp-view${empty}" href="${ftViewHref(k, m.id)}">${inner}</a>`;
   }).join('') + '</div>';
   ftMediaList().then(list => {
@@ -367,7 +367,7 @@ function ftFocusChip(html, onClear) {
     host.parentElement.appendChild(chip);
   }
   if (!chip) return;
-  chip.innerHTML = `<span>${html}</span><button type="button" aria-label="Clear the highlight">${ICONS.close}</button>`;
+  chip.innerHTML = `<span>${html}</span><button type="button" aria-label="${ftT("Clear the highlight")}">${ICONS.close}</button>`;
   chip.querySelector('button').onclick = () => {
     chip.remove();
     const u = new URL(location.href); u.searchParams.delete('focus'); history.replaceState(null, '', u);
@@ -568,7 +568,7 @@ document.addEventListener('click', async (e) => {
       await loadExportLibs();
     } catch (err) {
       console.error('Export libs failed to load', err);
-      alert('Export tools could not be loaded. Check your connection and try again.');
+      alert(ftT("Export tools could not be loaded. Check your connection and try again."));
       return;
     } finally { choice.disabled = false; }
   }
@@ -684,7 +684,7 @@ document.addEventListener('click', async (e) => {
     }
   } catch (err) {
     console.error('Failed to export member card:', err);
-    alert('Export failed, please try again.');
+    alert(ftT("Export failed, please try again."));
   } finally {
     actions.forEach(el => el.style.visibility = '');
   }
@@ -713,10 +713,10 @@ document.addEventListener('click', (e) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(() => {
         copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Copied!';
-        setTimeout(() => { copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy link'; }, 1800);
-      }).catch(() => { prompt('Copy this link:', url); });
+        setTimeout(() => { copyBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>${ftT("Copy link")}`; }, 1800);
+      }).catch(() => { prompt(ftT("Copy this link:"), url); });
     } else {
-      prompt('Copy this link:', url);
+      prompt(ftT("Copy this link:"), url);
     }
     return;
   }
@@ -771,54 +771,54 @@ function openMemberEditModal(memberId) {
     <div class="modal-overlay" id="memEditOverlay"></div>
     <div class="mem-edit-modal-content">
       <div class="mem-edit-header">
-        <h3>Edit Member Details</h3>
-        <button type="button" class="modal-close" id="memEditCloseBtn" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <h3>${ftT("Edit Member Details")}</h3>
+        <button type="button" class="modal-close" id="memEditCloseBtn" aria-label="${ftT("Close")}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <form id="memEditForm" class="mem-edit-body" autocomplete="off" onsubmit="return false;">
         <!-- Photo & Avatar -->
         <div class="mem-edit-section">
-          <div class="mem-edit-section-title">Photo</div>
+          <div class="mem-edit-section-title">${ftT("Photo")}</div>
           <div class="mem-edit-avatar-box">
             <div class="mem-edit-avatar-preview" id="memEditAvatarPrev"></div>
             <div>
               <input type="file" id="memEditFileInput" accept="image/*" style="display:none;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost btn-sm" id="memEditUploadBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Change Photo</button>
-                <button type="button" class="btn btn-ghost btn-sm" id="memEditRemovePhotoBtn" style="color:var(--red,#ef4444);display:${member.img ? 'inline-flex' : 'none'};">Remove Photo</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="memEditUploadBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>${ftT("Change Photo")}</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="memEditRemovePhotoBtn" style="color:var(--red,#ef4444);display:${member.img ? 'inline-flex' : 'none'};">${ftT("Remove Photo")}</button>
               </div>
               <input type="hidden" id="memEditImgVal" value="${member.img || ''}">
-              <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">Square photo recommended (JPG, PNG, WebP)</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">${ftT("Square photo recommended (JPG, PNG, WebP)")}</div>
             </div>
           </div>
         </div>
 
         <!-- Identity -->
         <div class="mem-edit-section">
-          <div class="mem-edit-section-title">Identity & Status</div>
+          <div class="mem-edit-section-title">${ftT("Identity & Status")}</div>
           <div class="mem-edit-row">
             <div class="mem-edit-fg">
-              <label>Full Name *</label>
+              <label>${ftT("Full Name *")}</label>
               <input type="text" id="memEditName" class="mem-edit-input" required value="${clean(member.name) || ''}">
             </div>
             <div class="mem-edit-fg">
-              <label>Nickname / Known As</label>
+              <label>${ftT("Nickname / Known As")}</label>
               <input type="text" id="memEditNickname" class="mem-edit-input" value="${clean(member.nickname) || ''}">
             </div>
           </div>
           <div class="mem-edit-row">
             <div class="mem-edit-fg">
-              <label>Gender</label>
+              <label>${ftT("Gender")}</label>
               <select id="memEditGender" class="mem-edit-select">
-                <option value="male" ${member.gender === 'male' ? 'selected' : ''}>Male</option>
-                <option value="female" ${member.gender === 'female' ? 'selected' : ''}>Female</option>
-                <option value="other" ${member.gender === 'other' ? 'selected' : ''}>Other</option>
+                <option value="male" ${member.gender === 'male' ? 'selected' : ''}>${ftT("Male")}</option>
+                <option value="female" ${member.gender === 'female' ? 'selected' : ''}>${ftT("Female")}</option>
+                <option value="other" ${member.gender === 'other' ? 'selected' : ''}>${ftT("Other")}</option>
               </select>
             </div>
             <div class="mem-edit-fg">
-              <label>Life Status</label>
+              <label>${ftT("Life Status")}</label>
               <div style="display:flex;align-items:center;gap:8px;height:38px;">
                 <input type="checkbox" id="memEditIsAlive" style="width:18px;height:18px;accent-color:var(--accent,#d4a643);" ${isAlive ? 'checked' : ''}>
-                <label for="memEditIsAlive" style="margin:0;cursor:pointer;font-weight:600;">Living</label>
+                <label for="memEditIsAlive" style="margin:0;cursor:pointer;font-weight:600;">${ftT("Living")}</label>
               </div>
             </div>
           </div>
@@ -826,48 +826,48 @@ function openMemberEditModal(memberId) {
 
         <!-- Dates & Places -->
         <div class="mem-edit-section">
-          <div class="mem-edit-section-title">Dates & Locations</div>
+          <div class="mem-edit-section-title">${ftT("Dates & Locations")}</div>
           <div class="mem-edit-row">
             <div class="mem-edit-fg">
-              <label>Birth Date</label>
+              <label>${ftT("Birth Date")}</label>
               <input type="date" id="memEditBirthDate" class="mem-edit-input" value="${member.birth_date ? member.birth_date.substring(0, 10) : ''}">
             </div>
             <div class="mem-edit-fg">
-              <label>Birth Location</label>
-              <input type="text" id="memEditBirthLoc" class="mem-edit-input" value="${clean(member.birth_location) || ''}" placeholder="e.g. City, Country">
+              <label>${ftT("Birth Location")}</label>
+              <input type="text" id="memEditBirthLoc" class="mem-edit-input" value="${clean(member.birth_location) || ''}" placeholder="${ftT("e.g. City, Country")}">
             </div>
           </div>
           <div class="mem-edit-row" id="memEditDeathFields" style="display:${isAlive ? 'none' : 'grid'};">
             <div class="mem-edit-fg">
-              <label>Death Date</label>
+              <label>${ftT("Death Date")}</label>
               <input type="date" id="memEditDeathDate" class="mem-edit-input" value="${member.death_date ? member.death_date.substring(0, 10) : ''}">
             </div>
             <div class="mem-edit-fg">
-              <label>Death Location</label>
-              <input type="text" id="memEditDeathLoc" class="mem-edit-input" value="${clean(member.death_location) || ''}" placeholder="e.g. City, Country">
+              <label>${ftT("Death Location")}</label>
+              <input type="text" id="memEditDeathLoc" class="mem-edit-input" value="${clean(member.death_location) || ''}" placeholder="${ftT("e.g. City, Country")}">
             </div>
           </div>
           <div class="mem-edit-fg">
-            <label>Current Location</label>
-            <input type="text" id="memEditLocation" class="mem-edit-input" value="${clean(member.current_location) || ''}" placeholder="Where they currently reside">
+            <label>${ftT("Current Location")}</label>
+            <input type="text" id="memEditLocation" class="mem-edit-input" value="${clean(member.current_location) || ''}" placeholder="${ftT("Where they currently reside")}">
           </div>
         </div>
 
         <!-- Parents -->
         <div class="mem-edit-section">
-          <div class="mem-edit-section-title">Parents</div>
+          <div class="mem-edit-section-title">${ftT("Parents")}</div>
           <div class="mem-edit-row">
             <div class="mem-edit-fg">
-              <label>Father</label>
+              <label>${ftT("Father")}</label>
               <select id="memEditFid" class="mem-edit-select">
-                <option value="">— None —</option>
+                <option value="">${ftT("— None —")}</option>
                 ${getMemberOptions(member.fid, [member.id])}
               </select>
             </div>
             <div class="mem-edit-fg">
-              <label>Mother</label>
+              <label>${ftT("Mother")}</label>
               <select id="memEditMid" class="mem-edit-select">
-                <option value="">— None —</option>
+                <option value="">${ftT("— None —")}</option>
                 ${getMemberOptions(member.mid, [member.id])}
               </select>
             </div>
@@ -876,17 +876,17 @@ function openMemberEditModal(memberId) {
 
         <!-- Spouses (Multi-spouse support!) -->
         <div class="mem-edit-section">
-          <div class="mem-edit-section-title">Spouses & Partners</div>
+          <div class="mem-edit-section-title">${ftT("Spouses & Partners")}</div>
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
             <input type="checkbox" id="memEditIsMarried" style="width:18px;height:18px;accent-color:var(--accent,#d4a643);" ${isMarried ? 'checked' : ''}>
-            <label for="memEditIsMarried" style="margin:0;cursor:pointer;font-weight:600;font-size:0.85rem;">Married / Has Partner(s)</label>
+            <label for="memEditIsMarried" style="margin:0;cursor:pointer;font-weight:600;font-size:0.85rem;">${ftT("Married / Has Partner(s)")}</label>
           </div>
           <div id="memEditMarriageContainer" style="display:${isMarried ? 'block' : 'none'};">
-            <label style="font-size:0.78rem;font-weight:600;margin-bottom:6px;display:block;">Spouse(s)</label>
+            <label style="font-size:0.78rem;font-weight:600;margin-bottom:6px;display:block;">${ftT("Spouse(s)")}</label>
             <div id="memEditSpousesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;"></div>
-            <button type="button" class="btn btn-ghost btn-sm" id="memEditAddSpouseBtn" style="font-size:11px;margin-bottom:12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Another Spouse</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="memEditAddSpouseBtn" style="font-size:11px;margin-bottom:12px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>${ftT("Add Another Spouse")}</button>
             <div class="mem-edit-fg" style="max-width:260px;">
-              <label>Anniversary Date</label>
+              <label>${ftT("Anniversary Date")}</label>
               <input type="date" id="memEditAnniversary" class="mem-edit-input" value="${member.anniversary_date ? member.anniversary_date.substring(0, 10) : ''}">
             </div>
           </div>
@@ -894,14 +894,14 @@ function openMemberEditModal(memberId) {
 
         <!-- Social Links -->
         <div class="mem-edit-section">
-          <div class="mem-edit-section-title">Social Links</div>
+          <div class="mem-edit-section-title">${ftT("Social Links")}</div>
           <div class="mem-edit-row">
             <div class="mem-edit-fg">
-              <label>Instagram URL</label>
+              <label>${ftT("Instagram URL")}</label>
               <input type="url" id="memEditInsta" class="mem-edit-input" value="${clean(member.insta_url) || ''}" placeholder="https://instagram.com/...">
             </div>
             <div class="mem-edit-fg">
-              <label>Facebook URL</label>
+              <label>${ftT("Facebook URL")}</label>
               <input type="url" id="memEditFb" class="mem-edit-input" value="${clean(member.fb_url) || ''}" placeholder="https://facebook.com/...">
             </div>
           </div>
@@ -910,19 +910,19 @@ function openMemberEditModal(memberId) {
         <!-- Wiki Biography -->
         <div class="mem-edit-section">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <div class="mem-edit-section-title" style="margin:0;">Biography / Notes</div>
+            <div class="mem-edit-section-title" style="margin:0;">${ftT("Biography / Notes")}</div>
             <span id="memEditWikiCount" style="font-size:11px;color:var(--text-muted);">0 / 750</span>
           </div>
           <div class="mem-edit-fg">
-            <textarea id="memEditWiki" class="mem-edit-textarea" maxlength="750" placeholder="Biographical story, notable achievements, memories...">${member.wiki || ''}</textarea>
+            <textarea id="memEditWiki" class="mem-edit-textarea" maxlength="750" placeholder="${ftT("Biographical story, notable achievements, memories...")}">${member.wiki || ''}</textarea>
           </div>
         </div>
       </form>
       <div class="mem-edit-footer">
-        <button type="button" class="btn btn-danger btn-sm" id="memEditDeleteBtn" style="background:transparent;border:1px solid rgba(239,68,68,0.5);color:#ef4444;cursor:pointer;">Delete Member</button>
+        <button type="button" class="btn btn-danger btn-sm" id="memEditDeleteBtn" style="background:transparent;border:1px solid rgba(239,68,68,0.5);color:#ef4444;cursor:pointer;">${ftT("Delete Member")}</button>
         <div style="display:flex;gap:8px;">
-          <button type="button" class="btn btn-ghost btn-sm" id="memEditCancelBtn">Cancel</button>
-          <button type="button" class="btn btn-primary btn-sm" id="memEditSaveBtn" style="background:var(--accent,#d4a643);color:#1a1612;font-weight:700;padding:6px 18px;cursor:pointer;">Save Changes</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="memEditCancelBtn">${ftT("Cancel")}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="memEditSaveBtn" style="background:var(--accent,#d4a643);color:#1a1612;font-weight:700;padding:6px 18px;cursor:pointer;">${ftT("Save Changes")}</button>
         </div>
       </div>
     </div>
@@ -998,10 +998,10 @@ function openMemberEditModal(memberId) {
     row.className = 'mem-edit-spouse-row';
     row.innerHTML = `
       <select class="mem-edit-select mem-spouse-select" style="flex:1;">
-        <option value="">— Select spouse / partner —</option>
+        <option value="">${ftT("— Select spouse / partner —")}</option>
         ${getMemberOptions(spouseId, [member.id])}
       </select>
-      <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;color:var(--red,#ef4444);cursor:pointer;" title="Remove spouse"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;color:var(--red,#ef4444);cursor:pointer;" title="${ftT("Remove spouse")}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     `;
     row.querySelector('button').onclick = () => row.remove();
     spousesList.appendChild(row);
@@ -1037,7 +1037,7 @@ function openMemberEditModal(memberId) {
         }
       });
       if (res.status === 401) {
-        alert('You must be logged into admin to delete members.');
+        alert(ftT("You must be logged into admin to delete members."));
         return;
       }
 
@@ -1077,12 +1077,12 @@ function openMemberEditModal(memberId) {
   saveBtn.onclick = async () => {
     const nameVal = modal.querySelector('#memEditName').value.trim();
     if (!nameVal) {
-      alert('Please enter a name for the member.');
+      alert(ftT("Please enter a name for the member."));
       return;
     }
 
     saveBtn.disabled = true;
-    saveBtn.textContent = 'Saving…';
+    saveBtn.textContent = ftT("Saving…");
 
     try {
       let finalImg = imgVal.value || null;
@@ -1155,7 +1155,7 @@ function openMemberEditModal(memberId) {
       });
 
       if (res.status === 401) {
-        alert('You must be logged into admin to save changes.');
+        alert(ftT("You must be logged into admin to save changes."));
         return;
       }
 
@@ -1226,7 +1226,7 @@ function openMemberEditModal(memberId) {
       alert('Error saving changes: ' + (err.message || 'Unknown error'));
     } finally {
       saveBtn.disabled = false;
-      saveBtn.textContent = 'Save Changes';
+      saveBtn.textContent = ftT("Save Changes");
     }
   };
 

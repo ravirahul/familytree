@@ -4,10 +4,12 @@
  * Phase 3: Privacy & Visibility Settings Tab
  * Included by admin/index.php inside the logged-in section.
  */
+
+require_once __DIR__ . '/../includes/i18n.php';
 ?>
 <div id="settingsTab" class="tab-content">
 <div class="page-title-bar" style="margin-bottom:20px;">
-    <h2>Tree Settings</h2>
+    <h2><?= ft_e('Tree Settings') ?></h2>
 </div>
 
   <div class="settings-wrap">
@@ -16,9 +18,9 @@
     <section class="settings-card" id="visibilitySection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-        Tree Visibility
+        <?= ft_e("Tree Visibility") ?>
       </h2>
-      <p class="settings-desc">Controls who can access your family tree at its public URL.</p>
+      <p class="settings-desc"><?= ft_e('Controls who can access your family tree at its public URL.') ?></p>
 
       <div class="vis-options">
         <label class="vis-option" id="vis-public">
@@ -29,8 +31,8 @@
             </svg>
           </span>
           <span class="vis-body">
-            <strong>Public</strong>
-            <small>Anyone with the link can view. Search engines may list it.</small>
+            <strong><?= ft_e('Public') ?></strong>
+            <small><?= ft_e('Anyone with the link can view. Search engines may list it.') ?></small>
           </span>
         </label>
         <label class="vis-option" id="vis-unlisted">
@@ -41,8 +43,8 @@
             </svg>
           </span>
           <span class="vis-body">
-            <strong>Unlisted</strong>
-            <small>Anyone with the link can view. Kept out of search engines.</small>
+            <strong><?= ft_e('Unlisted') ?></strong>
+            <small><?= ft_e('Anyone with the link can view. Kept out of search engines.') ?></small>
           </span>
         </label>
         <label class="vis-option" id="vis-private">
@@ -54,8 +56,8 @@
             </svg>
           </span>
           <span class="vis-body">
-            <strong>Private</strong>
-            <small>Members only. Public visitors see an access-denied page.</small>
+            <strong><?= ft_e('Private') ?></strong>
+            <small><?= ft_e('Members only. Public visitors see an access-denied page.') ?></small>
           </span>
         </label>
       </div>
@@ -65,15 +67,15 @@
     <section class="settings-card" id="fieldPrivacySection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;"><path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-        Per-Field Privacy
+        <?= ft_e('Per-Field Privacy') ?>
       </h2>
       <p class="settings-desc">
-        Choose what information is visible to the public. <strong>Members</strong> = logged-in
-        admins only. <strong>Private</strong> = owner only (hidden from everyone else).
+        <?= ft_e('Choose what information is visible to the public.') ?> <strong><?= ft_e('Members') ?></strong> = logged-in
+        admins only. <strong><?= ft_e('Private') ?></strong> = owner only (hidden from everyone else).
       </p>
       <p class="settings-note">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <strong>Living-person protection is always enforced</strong> regardless of these
+        <strong><?= ft_e('Living-person protection is always enforced') ?></strong> regardless of these
         settings: Date of Birth, Birth Location, Current Location, and Social Media are
         automatically hidden for living members unless they have individually opted in.
       </p>
@@ -82,10 +84,10 @@
         <table class="privacy-table" id="fieldPrivacyTable">
           <thead>
             <tr>
-              <th>Field</th>
-              <th>Public</th>
-              <th>Members only</th>
-              <th>Private</th>
+              <th><?= ft_e('Field') ?></th>
+              <th><?= ft_e('Public') ?></th>
+              <th><?= ft_e('Members only') ?></th>
+              <th><?= ft_e('Private') ?></th>
             </tr>
           </thead>
           <tbody id="fieldPrivacyBody" data-sk="table" data-n="6">
@@ -105,7 +107,7 @@
         For members marked as <strong>alive</strong>, sensitive fields (Date of Birth, Birth Location,
         Current Location, Social Media) are automatically hidden from the public tree — even
         if your per-field settings above say "Public". This follows GDPR and privacy best
-        practices. You can override this per-member in the <strong>Members</strong> tab by
+        practices. You can override this per-member in the <strong><?= ft_e('Members') ?></strong> tab by
         enabling "Privacy Override (Consented)" on their record.
       </p>
     </section>
@@ -113,7 +115,7 @@
     <!-- ── Save button ──────────────────────────────────────────── -->
     <div class="settings-actions">
       <button type="button" class="btn btn-primary" id="saveSettingsBtn" onclick="savePrivacySettings()">
-        Save Settings
+        <?= ft_e('Save Settings') ?>
       </button>
       <span id="settingsSaveMsg" style="margin-left:14px;font-size:13px;color:var(--green);display:none;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Saved
@@ -125,23 +127,23 @@
     <section class="settings-card" id="emblemSection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M12 3v19M4 12h16"/></svg>
-        Family emblem
+        <?= ft_e('Family emblem') ?>
       </h2>
-      <p class="settings-desc">A mark for your family. It shows at the top of the tree, on every member card and export, on the share preview and as the tab icon. Pick one of ours and a colour, or upload your own crest.</p>
+      <p class="settings-desc"><?= ft_e('A mark for your family. It shows at the top of the tree, on every member card and export, on the share preview and as the tab icon. Pick one of ours and a colour, or upload your own crest.') ?></p>
       <div class="em-top">
         <div class="em-preview" id="emPreview"></div>
         <div class="em-controls">
-          <label class="dh-field"><span>Colour</span><span class="em-color-row"><input type="color" id="emColor" value="#D4A643" oninput="emColorChange(this.value)"><input type="text" id="emColorHex" value="#D4A643" maxlength="7" oninput="emColorChange(this.value)" style="width:96px"></span></label>
+          <label class="dh-field"><span><?= ft_e('Colour') ?></span><span class="em-color-row"><input type="color" id="emColor" value="#D4A643" oninput="emColorChange(this.value)"><input type="text" id="emColorHex" value="#D4A643" maxlength="7" oninput="emColorChange(this.value)" style="width:96px"></span></label>
           <div class="em-upload" id="emUploadWrap">
-            <label class="btn btn-soft" style="cursor:pointer">Upload your own<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden onchange="emUpload(this)"></label>
-            <small>Square PNG or SVG, under 400 KB</small>
+            <label class="btn btn-soft" style="cursor:pointer"><?= ft_e('Upload your own') ?><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden onchange="emUpload(this)"></label>
+            <small><?= ft_e('Square PNG or SVG, under 400 KB') ?></small>
           </div>
-          <button type="button" class="btn btn-soft" id="emRemove" onclick="emRemove()">No emblem</button>
+          <button type="button" class="btn btn-soft" id="emRemove" onclick="emRemove()"><?= ft_e('No emblem') ?></button>
         </div>
       </div>
       <div class="em-grid" id="emGrid" data-sk="grid" data-n="8"></div>
       <div class="dh-actions">
-        <button type="button" class="btn btn-primary" onclick="emSave()">Save emblem</button>
+        <button type="button" class="btn btn-primary" onclick="emSave()"><?= ft_e('Save emblem') ?></button>
         <span class="dh-msg" id="emMsg"></span>
       </div>
     </section>
@@ -150,41 +152,41 @@
     <section class="settings-card" id="coverSection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
-        Cover picture
+        <?= ft_e('Cover picture') ?>
       </h2>
-      <p class="settings-desc">A wide picture across the top of every member card, with your emblem in the corner: the family home, a village, an old group photo. Without one, cards use a soft tint of your tree look.</p>
+      <p class="settings-desc"><?= ft_e('A wide picture across the top of every member card, with your emblem in the corner: the family home, a village, an old group photo. Without one, cards use a soft tint of your tree look.') ?></p>
       <div class="cv-preview" id="cvPreview">
         <div class="cv-img" id="cvImg"></div>
         <div class="cv-emblem" id="cvEmblem" aria-hidden="true"></div>
         <div class="cv-avatar" aria-hidden="true">A</div>
       </div>
       <div class="dh-actions">
-        <label class="btn btn-primary" style="cursor:pointer">Upload a picture<input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="cvUpload(this)"></label>
-        <button type="button" class="btn btn-soft" id="cvRemove" onclick="cvRemove()">Remove</button>
+        <label class="btn btn-primary" style="cursor:pointer"><?= ft_e('Upload a picture') ?><input type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="cvUpload(this)"></label>
+        <button type="button" class="btn btn-soft" id="cvRemove" onclick="cvRemove()"><?= ft_e('Remove') ?></button>
         <span class="dh-msg" id="cvMsg"></span>
       </div>
-      <p class="dh-hint" style="margin:8px 0 0">Wide pictures work best, at least 1200 pixels across. The middle stays visible; the top and bottom may be trimmed.</p>
+      <p class="dh-hint" style="margin:8px 0 0"><?= ft_e('Wide pictures work best, at least 1200 pixels across. The middle stays visible; the top and bottom may be trimmed.') ?></p>
     </section>
 
     <!-- ── Tree look ───────────────────────────────────────────── -->
     <section class="settings-card" id="lookSection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>
-        Tree look
+        <?= ft_e('Tree look') ?>
       </h2>
-      <p class="settings-desc">Colours, card shape and lettering for your tree, its timeline, map and memories. Each look has a light and a dark version; visitors still choose light or dark.</p>
-      <div class="lk-grid" id="lkGrid" role="radiogroup" aria-label="Tree look" data-sk="grid" data-n="4"></div>
-      <label class="dh-check" style="margin:0 0 14px"><input type="checkbox" id="lkHindu"> Show Hindu dates (tithi) worked out from birth and death dates, and remind about shraddh by tithi</label>
+      <p class="settings-desc"><?= ft_e('Colours, card shape and lettering for your tree, its timeline, map and memories. Each look has a light and a dark version; visitors still choose light or dark.') ?></p>
+      <div class="lk-grid" id="lkGrid" role="radiogroup" aria-label="<?= ft_e('Tree look') ?>" data-sk="grid" data-n="4"></div>
+      <label class="dh-check" style="margin:0 0 14px"><input type="checkbox" id="lkHindu"> <?= ft_e('Show Hindu dates (tithi) worked out from birth and death dates, and remind about shraddh by tithi') ?></label>
       <div class="dh-actions">
-        <button type="button" class="btn btn-primary" onclick="lkSave()">Save look</button>
+        <button type="button" class="btn btn-primary" onclick="lkSave()"><?= ft_e('Save look') ?></button>
         <span class="dh-msg" id="lkMsg"></span>
       </div>
     </section>
 
     <!-- ── Weekly backups (made by cron.php) ──────────────────── -->
     <section class="settings-card" id="backupSection">
-      <h2 class="settings-heading">Backups</h2>
-      <p class="settings-desc">A copy of the whole tree is made every week and the last 8 are kept. Each one can be imported back with Members, Import. <a href="backup-export.php">Download a backup right now</a>.</p>
+      <h2 class="settings-heading"><?= ft_e('Backups') ?></h2>
+      <p class="settings-desc"><?= ft_e('When weekly backups are enabled, the last 8 are kept. Restore a copy from Members → Import.') ?> <a href="backup-export.php"><?= ft_e('Download a backup now') ?></a>.</p>
       <div id="bkList" class="dh-hint" data-sk="lines" data-n="1"></div>
     </section>
 
@@ -192,21 +194,21 @@
     <section class="settings-card" id="dataHomeSection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
-        Where your family's data lives
+        <?= ft_e("Where your family's data lives") ?>
       </h2>
       <p class="settings-desc">
-        Your members, photos and tags can live in FamilyTree's database or in a place you own.
-        Accounts and this tree's link stay here either way. Switch any time; moving copies the data across and keeps every id.
+        <?= ft_e("Your members, photos and tags can live in FamilyTree's database or in a place you own.") ?>
+        <?= ft_e("Accounts and this tree's link stay here. When copying data to a new home, the original IDs are preserved.") ?>
       </p>
       <p class="dh-status" id="dhStatus" aria-busy="true"><span class="sk sk-line w60" aria-hidden="true"></span></p>
       <div class="dh-kinds" id="dhKinds"></div>
       <div class="dh-form" id="dhForm"></div>
       <div class="dh-actions" id="dhActions">
-        <label class="dh-check" id="dhCopyWrap"><input type="checkbox" id="dhCopy" checked> Copy the current data into the new home</label>
+        <label class="dh-check" id="dhCopyWrap"><input type="checkbox" id="dhCopy" checked> <?= ft_e("Copy the current data into the new home") ?></label>
         <div class="dh-btns">
-          <button type="button" class="btn btn-soft" id="dhTestBtn" onclick="dhTest()">Test</button>
-          <button type="button" class="btn btn-soft" id="dhSetupBtn" onclick="dhSetup()">Set up</button>
-          <button type="button" class="btn btn-primary" id="dhSaveBtn" onclick="dhSave()">Switch to this</button>
+          <button type="button" class="btn btn-soft" id="dhTestBtn" onclick="dhTest()"><?= ft_e('Test connection') ?></button>
+          <button type="button" class="btn btn-soft" id="dhSetupBtn" onclick="dhSetup()"><?= ft_e("Set up") ?></button>
+          <button type="button" class="btn btn-primary" id="dhSaveBtn" onclick="dhSave()"><?= ft_e('Switch to this') ?></button>
         </div>
         <span class="dh-msg" id="dhMsg"></span>
       </div>

@@ -22,6 +22,7 @@ function applyUserFilters() {
             u.email || '',
             u.display_name || '',
             u.role || '',
+            ftValueLabel(u.role),
             memberLabel || ''
         ].join(' ').toLowerCase();
         return haystack.includes(text);
@@ -77,7 +78,7 @@ function renderUsersTable() {
             <td>${u.id}</td>
             <td>${u.display_name || ''}</td>
             <td>${u.email || ''}</td>
-            <td>${u.role || ''}</td>
+            <td>${ftValueLabel(u.role)}</td>
             <td>${memberLabel || ''}</td>
             <td>${u.last_login_at || ''}</td>
         `;
@@ -93,7 +94,7 @@ function fillUserMemberDropdown() {
     const sel = document.getElementById('userMemberId');
     if (!sel) return;
     const prev = sel.value;
-    sel.innerHTML = '<option value="">None</option>';
+    sel.innerHTML = `<option value="">${ftT("None")}</option>`;
     members.forEach(m => {
         const label = buildMemberLabel(m.name, m.nickname, m.id);
         const opt = document.createElement('option');
@@ -111,13 +112,13 @@ function startNewUser() {
     if (idEl) idEl.value = '';
     const title = document.getElementById('userFormTitle');
     const sub = document.getElementById('userFormSubtitle');
-    if (title) title.textContent = 'Add User';
+    if (title) title.textContent = ftT("Add User");
     if (sub) sub.textContent = '';
     const delBtn = document.getElementById('deleteUserBtn');
     if (delBtn) delBtn.style.display = 'none';
     const help = document.getElementById('userPasswordHelp');
     if (help) {
-        help.textContent = 'For new users this is required. For existing users, fill only to change password.';
+        help.textContent = ftT("For new users this is required. For existing users, fill only to change password.");
     }
 }
 
@@ -151,7 +152,7 @@ function fillUserForm(u) {
 
     const title = document.getElementById('userFormTitle');
     const sub = document.getElementById('userFormSubtitle');
-    if (title) title.textContent = 'Edit User';
+    if (title) title.textContent = ftT("Edit User");
     if (sub) sub.textContent = 'ID: ' + u.id;
 
     const delBtn = document.getElementById('deleteUserBtn');
@@ -159,7 +160,7 @@ function fillUserForm(u) {
 
     const help = document.getElementById('userPasswordHelp');
     if (help) {
-        help.textContent = 'Leave blank to keep current password. Fill to set a new password.';
+        help.textContent = ftT("Leave blank to keep current password. Fill to set a new password.");
     }
 }
 
@@ -174,7 +175,7 @@ async function editUser(id) {
         fillUserForm(u);
     } catch (err) {
         console.error('Edit user error', err);
-        alert('Failed to load user');
+        alert(ftT("Failed to load user"));
     }
 }
 
