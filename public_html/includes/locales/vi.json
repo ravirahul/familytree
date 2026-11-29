@@ -222,5 +222,10 @@
   "Search by name...": "Tìm theo tên…",
   "No members yet": "Chưa có thành viên",
   "No activity yet": "Chưa có hoạt động",
-  "Activity": "Hoạt động"
+  "Activity": "Hoạt động",
+  "Backups": "Sao lưu",
+  "When weekly backups are enabled, the last 8 are kept. Restore a copy from Members → Import.": "Khi bật sao lưu hằng tuần, ứng dụng giữ 8 bản gần nhất. Để khôi phục, vào Thành viên → Nhập tệp.",
+  "Download a backup now": "Tải bản sao JSON",
+  "Where your family's data lives": "Nơi lưu dữ liệu",
+  "Accounts and this tree's link stay here. When copying data to a new home, the original IDs are preserved.": "Tài khoản và đường dẫn gia phả giữ nguyên. Khi sao chép sang nơi lưu mới, ứng dụng giữ nguyên các mã ID."
 }

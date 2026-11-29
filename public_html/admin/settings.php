@@ -185,8 +185,8 @@ require_once __DIR__ . '/../includes/i18n.php';
 
     <!-- ── Weekly backups (made by cron.php) ──────────────────── -->
     <section class="settings-card" id="backupSection">
-      <h2 class="settings-heading">Backups</h2>
-      <p class="settings-desc">A copy of the whole tree is made every week and the last 8 are kept. Each one can be imported back with Members, Import. <a href="backup-export.php">Download a backup right now</a>.</p>
+      <h2 class="settings-heading"><?= ft_e('Backups') ?></h2>
+      <p class="settings-desc"><?= ft_e('When weekly backups are enabled, the last 8 are kept. Restore a copy from Members → Import.') ?> <a href="backup-export.php"><?= ft_e('Download a backup now') ?></a>.</p>
       <div id="bkList" class="dh-hint" data-sk="lines" data-n="1"></div>
     </section>
 
@@ -194,11 +194,11 @@ require_once __DIR__ . '/../includes/i18n.php';
     <section class="settings-card" id="dataHomeSection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
-        Where your family's data lives
+        <?= ft_e("Where your family's data lives") ?>
       </h2>
       <p class="settings-desc">
         <?= ft_e("Your members, photos and tags can live in FamilyTree's database or in a place you own.") ?>
-        Accounts and this tree's link stay here either way. Switch any time; moving copies the data across and keeps every id.
+        <?= ft_e("Accounts and this tree's link stay here. When copying data to a new home, the original IDs are preserved.") ?>
       </p>
       <p class="dh-status" id="dhStatus" aria-busy="true"><span class="sk sk-line w60" aria-hidden="true"></span></p>
       <div class="dh-kinds" id="dhKinds"></div>
@@ -206,9 +206,9 @@ require_once __DIR__ . '/../includes/i18n.php';
       <div class="dh-actions" id="dhActions">
         <label class="dh-check" id="dhCopyWrap"><input type="checkbox" id="dhCopy" checked> <?= ft_e("Copy the current data into the new home") ?></label>
         <div class="dh-btns">
-          <button type="button" class="btn btn-soft" id="dhTestBtn" onclick="dhTest()">Test</button>
+          <button type="button" class="btn btn-soft" id="dhTestBtn" onclick="dhTest()"><?= ft_e('Test connection') ?></button>
           <button type="button" class="btn btn-soft" id="dhSetupBtn" onclick="dhSetup()"><?= ft_e("Set up") ?></button>
-          <button type="button" class="btn btn-primary" id="dhSaveBtn" onclick="dhSave()">Switch to this</button>
+          <button type="button" class="btn btn-primary" id="dhSaveBtn" onclick="dhSave()"><?= ft_e('Switch to this') ?></button>
         </div>
         <span class="dh-msg" id="dhMsg"></span>
       </div>
