@@ -60,19 +60,19 @@
             document.body.appendChild(ov);
         }
         ov.innerHTML = `
-          <div class="ob-card" role="dialog" aria-modal="true" aria-label="Set up your family tree">
+          <div class="ob-card" role="dialog" aria-modal="true" aria-label="${ftT("Set up your family tree")}">
             <div class="ob-head">
               <div class="ob-emoji"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M12 20v-8"/><path d="M12 12a5 5 0 0 1 5-5h2v2a5 5 0 0 1-5 5h-2z"/><path d="M12 12a5 5 0 0 0-5-5H5v2a5 5 0 0 0 5 5h2z"/></svg></div>
-              <h2>Let's plant your family tree</h2>
-              <p>Three quick steps — you can add everyone else later.</p>
+              <h2>${ftT("Let's plant your family tree")}</h2>
+              <p>${ftT("Three quick steps — you can add everyone else later.")}</p>
               <div class="ob-dots">
                 ${[1,2,3].map(n => `<span class="ob-dot${n === step ? ' active' : ''}${n < step ? ' done' : ''}">${n < step ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : n}</span>`).join('<span class="ob-dot-line"></span>')}
               </div>
             </div>
             <div class="ob-body">${stepHtml()}</div>
             <div class="ob-foot">
-              ${step > 1 ? '<button type="button" class="btn btn-ghost" id="obBack">← Back</button>' : '<button type="button" class="btn btn-ghost" id="obSkip">Skip setup</button>'}
-              <button type="button" class="btn btn-primary" id="obNext">${step === 3 ? 'Create my tree' : 'Continue →'}</button>
+              ${step > 1 ? `<button type="button" class="btn btn-ghost" id="obBack">${ftT("← Back")}</button>` : `<button type="button" class="btn btn-ghost" id="obSkip">${ftT("Skip setup")}</button>`}
+              <button type="button" class="btn btn-primary" id="obNext">${step === 3 ? ftT("Create my tree") : ftT("Continue →")}</button>
             </div>
           </div>`;
 
@@ -82,42 +82,42 @@
     function stepHtml() {
         if (step === 1) {
             return `
-              <h3 class="ob-step-title">Step 1 · About you</h3>
+              <h3 class="ob-step-title">${ftT("Step 1 · About you")}</h3>
               <div class="ob-grid">
                 <div class="ob-field ob-span2">
-                  <label>Your full name <span class="ob-req">*</span></label>
-                  <input id="ob_self_name" type="text" value="${esc(data.self.name)}" placeholder="e.g. Ravi Rahul" autocomplete="name">
+                  <label>${ftT("Your full name")} <span class="ob-req">*</span></label>
+                  <input id="ob_self_name" type="text" value="${esc(data.self.name)}" placeholder="${ftT("e.g. Ravi Rahul")}" autocomplete="name">
                 </div>
                 <div class="ob-field">
-                  <label>Gender <span class="ob-req">*</span></label>
+                  <label>${ftT("Gender")} <span class="ob-req">*</span></label>
                   <select id="ob_self_gender">
-                    <option value="">Select…</option>
-                    <option value="male"${data.self.gender === 'male' ? ' selected' : ''}>Male</option>
-                    <option value="female"${data.self.gender === 'female' ? ' selected' : ''}>Female</option>
+                    <option value="">${ftT("Select…")}</option>
+                    <option value="male"${data.self.gender === 'male' ? ' selected' : ''}>${ftT("Male")}</option>
+                    <option value="female"${data.self.gender === 'female' ? ' selected' : ''}>${ftT("Female")}</option>
                   </select>
                 </div>
                 <div class="ob-field">
-                  <label>Birth date <small>(optional)</small></label>
+                  <label>${ftT("Birth date")} <small>${ftT("(optional)")}</small></label>
                   <input id="ob_self_birthdate" type="date" value="${esc(data.self.birthdate)}">
                 </div>
                 <div class="ob-field ob-span2">
-                  <label>Birth place <small>(optional)</small></label>
-                  <input id="ob_self_birthplace" type="text" value="${esc(data.self.birthplace)}" placeholder="City, State, Country">
+                  <label>${ftT("Birth place")} <small>${ftT("(optional)")}</small></label>
+                  <input id="ob_self_birthplace" type="text" value="${esc(data.self.birthplace)}" placeholder="${ftT("City, State, Country")}">
                 </div>
               </div>`;
         }
         if (step === 2) {
             return `
-              <h3 class="ob-step-title">Step 2 · Your parents</h3>
-              <p class="ob-hint">Leave blank to skip — you can always add them later.</p>
+              <h3 class="ob-step-title">${ftT("Step 2 · Your parents")}</h3>
+              <p class="ob-hint">${ftT("Leave blank to skip — you can always add them later.")}</p>
               <div class="ob-grid">
                 <div class="ob-field">
-                  <label>Father's name</label>
-                  <input id="ob_father_name" type="text" value="${esc(data.father.name)}" placeholder="Father's full name">
+                  <label>${ftT("Father's name")}</label>
+                  <input id="ob_father_name" type="text" value="${esc(data.father.name)}" placeholder="${ftT("Father's full name")}">
                 </div>
                 <div class="ob-field">
-                  <label>Mother's name</label>
-                  <input id="ob_mother_name" type="text" value="${esc(data.mother.name)}" placeholder="Mother's full name">
+                  <label>${ftT("Mother's name")}</label>
+                  <input id="ob_mother_name" type="text" value="${esc(data.mother.name)}" placeholder="${ftT("Mother's full name")}">
                 </div>
               </div>`;
         }
@@ -125,33 +125,33 @@
         const noParents = !data.father.name && !data.mother.name;
         if (noParents) {
             return `
-              <h3 class="ob-step-title">Step 3 · Grandparents</h3>
-              <p class="ob-hint">Add a parent first to link grandparents — or finish now and grow your tree from the Members page.</p>`;
+              <h3 class="ob-step-title">${ftT("Step 3 · Grandparents")}</h3>
+              <p class="ob-hint">${ftT("Add a parent first to link grandparents — or finish now and grow your tree from the Members page.")}</p>`;
         }
         return `
-          <h3 class="ob-step-title">Step 3 · Your grandparents <small>(optional)</small></h3>
+          <h3 class="ob-step-title">${ftT("Step 3 · Your grandparents")} <small>${ftT("(optional)")}</small></h3>
           ${data.father.name ? `
-          <div class="ob-group-label">Father's parents</div>
+          <div class="ob-group-label">${ftT("Father's parents")}</div>
           <div class="ob-grid">
             <div class="ob-field">
-              <label>Grandfather</label>
-              <input id="ob_pgf_name" type="text" value="${esc(data.pgf.name)}" placeholder="Paternal grandfather">
+              <label>${ftT("Grandfather")}</label>
+              <input id="ob_pgf_name" type="text" value="${esc(data.pgf.name)}" placeholder="${ftT("Paternal grandfather")}">
             </div>
             <div class="ob-field">
-              <label>Grandmother</label>
-              <input id="ob_pgm_name" type="text" value="${esc(data.pgm.name)}" placeholder="Paternal grandmother">
+              <label>${ftT("Grandmother")}</label>
+              <input id="ob_pgm_name" type="text" value="${esc(data.pgm.name)}" placeholder="${ftT("Paternal grandmother")}">
             </div>
           </div>` : ''}
           ${data.mother.name ? `
-          <div class="ob-group-label">Mother's parents</div>
+          <div class="ob-group-label">${ftT("Mother's parents")}</div>
           <div class="ob-grid">
             <div class="ob-field">
-              <label>Grandfather</label>
-              <input id="ob_mgf_name" type="text" value="${esc(data.mgf.name)}" placeholder="Maternal grandfather">
+              <label>${ftT("Grandfather")}</label>
+              <input id="ob_mgf_name" type="text" value="${esc(data.mgf.name)}" placeholder="${ftT("Maternal grandfather")}">
             </div>
             <div class="ob-field">
-              <label>Grandmother</label>
-              <input id="ob_mgm_name" type="text" value="${esc(data.mgm.name)}" placeholder="Maternal grandmother">
+              <label>${ftT("Grandmother")}</label>
+              <input id="ob_mgm_name" type="text" value="${esc(data.mgm.name)}" placeholder="${ftT("Maternal grandmother")}">
             </div>
           </div>` : ''}`;
     }
@@ -218,13 +218,13 @@
             body: JSON.stringify(payload)
         });
         const row = await res.json();
-        if (!row || row.error || !row.id) throw new Error(row && row.error ? row.error : 'Create failed');
+        if (!row || row.error || !row.id) throw new Error(row && row.error ? row.error : ftT("Create failed"));
         return row.id;
     }
 
     async function createAll() {
         const btn = document.getElementById('obNext');
-        if (btn) { btn.disabled = true; btn.textContent = 'Creating your tree…'; }
+        if (btn) { btn.disabled = true; btn.textContent = ftT("Creating your tree…"); }
 
         try {
             let pgfId = null, pgmId = null, mgfId = null, mgmId = null;
@@ -256,8 +256,8 @@
             showDone();
         } catch (err) {
             console.error('Onboarding create failed:', err);
-            if (btn) { btn.disabled = false; btn.textContent = 'Create my tree'; }
-            if (typeof showToast === 'function') showToast('Something went wrong — please try again.', 'error');
+            if (btn) { btn.disabled = false; btn.textContent = ftT("Create my tree"); }
+            if (typeof showToast === 'function') showToast(ftT("Something went wrong — please try again."), 'error');
         }
     }
 
@@ -272,19 +272,19 @@
         ov.innerHTML = `
           <div class="ob-card ob-done">
             <div class="ob-emoji ob-emoji-big"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15a7 7 0 0 0 7-7c0-2-1.5-3.5-3.5-3.5A6 6 0 0 0 4 8c0 3.87 3.58 7 8 7z"/></svg></div>
-            <h2>Your tree is alive!</h2>
+            <h2>${ftT("Your tree is alive!")}</h2>
             <p>${count} family member${count > 1 ? 's' : ''} added. Keep growing it — add siblings,
                children, photos and stories from the Members page.</p>
             <div class="ob-done-actions">
-              <button type="button" class="btn btn-primary" id="obGoMembers">+ Add more members</button>
-              <button type="button" class="btn btn-ghost" id="obClose">Go to dashboard</button>
+              <button type="button" class="btn btn-primary" id="obGoMembers">${ftT("+ Add more members")}</button>
+              <button type="button" class="btn btn-ghost" id="obClose">${ftT("Go to dashboard")}</button>
             </div>
           </div>`;
 
         document.getElementById('obGoMembers')?.addEventListener('click', () => {
             ov.remove();
             if (typeof fetchMembers === 'function') fetchMembers();
-            if (typeof showPage === 'function') showPage('members');
+            if (typeof showPage === 'function') showPage(ftT("members"));
         });
         document.getElementById('obClose')?.addEventListener('click', () => {
             ov.remove();

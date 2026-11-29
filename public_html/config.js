@@ -46,13 +46,13 @@ const CONFIG = {
   
   // UI Messages
   MESSAGES: {
-    loading: 'Loading family tree...',
-    error: 'Failed to load family tree. Please refresh the page.',
+    loading: ftT("Loading family tree..."),
+    error: ftT("Failed to load family tree. Please refresh the page."),
     noData: 'No family data available.',
-    loginAdminOnly: 'Log in to edit this tree. Public view is read-only.',
-    readOnly: 'You are viewing this tree as a guest.',
+    loginAdminOnly: ftT("Log in to edit this tree. Public view is read-only."),
+    readOnly: ftT("You are viewing this tree as a guest."),
     contactForEdits: 'To suggest corrections or new members, contact the tree owner.',
-    quickTip: 'Tap any person to see their details. Pinch or use the +/− buttons to zoom, drag to pan, and use search to jump to anyone.'
+    quickTip: ftT("Tap any person to see their details. Pinch or use the +/− buttons to zoom, drag to pan, and use search to jump to anyone.")
   },
   
   // Storage Keys

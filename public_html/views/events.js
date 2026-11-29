@@ -6,11 +6,11 @@
 // Privacy still applies: guests only see what the tree's settings expose.
 
 const EV_KINDS = {
-  celebration: { label: 'Celebration', color: '#c2410c' },
-  remembrance: { label: 'Remembrance', color: '#6b5b95' },
-  milestone:   { label: 'Milestone',   color: '#0f766e' },
-  gathering:   { label: 'Gathering',   color: '#1d4ed8' },
-  other:       { label: 'Event',       color: '#a16207' },
+  celebration: { label: ftT("Celebration"), color: '#c2410c' },
+  remembrance: { label: ftT("Remembrance"), color: '#6b5b95' },
+  milestone:   { label: ftT("Milestone"),   color: '#0f766e' },
+  gathering:   { label: ftT("Gathering"),   color: '#1d4ed8' },
+  other:       { label: ftT("Event"),       color: '#a16207' },
 };
 const EV_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>';
 const evEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -167,7 +167,7 @@ class EventsView extends FamilyTreeController {
     if (e.type === 'anniversary') return e.spouse ? `${e.member.name} & ${e.spouse.name}` : e.member.name;
     return e.member.name;
   }
-  typeName(e) { return e.type === 'custom' ? EV_KINDS[e.kind].label : { birthday: 'Born', anniversary: 'Married', death: 'Passed away' }[e.type]; }
+  typeName(e) { return e.type === 'custom' ? EV_KINDS[e.kind].label : { birthday: ftT("Born"), anniversary: ftT("Married"), death: ftT("Passed away") }[e.type]; }
   colorOf(e, col) { return e.type === 'custom' ? EV_KINDS[e.kind].color : col[e.type]; }
   dotClass(e) { return e.type === 'custom' ? `k-${e.kind}` : e.type; }
   // "12 Mar 1998", "12 Mar · every year"
@@ -205,7 +205,7 @@ class EventsView extends FamilyTreeController {
     const filters = document.getElementById('evFilters');
     if (window.FT_CAN_EDIT && filters && !document.getElementById('evAdd')) {
       // at the end of the filter chips, so it doesn't sit alone on its own row
-      filters.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn-cta btn-sm" id="evAdd">${ICONS.plus} Add event</button>`);
+      filters.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn-cta btn-sm" id="evAdd">${ICONS.plus} ${ftT("Add event")}</button>`);
       document.getElementById('evAdd').addEventListener('click', () => this.openForm());
     }
   }
@@ -216,7 +216,7 @@ class EventsView extends FamilyTreeController {
     window.dispatchEvent(new CustomEvent('ft:viewsearch', { detail: { q: '' } }));
   }
   emptySearch() {
-    this.root.innerHTML = `<div class="ev-empty"><h3>No events match “${evEsc(this.q)}”</h3><p>Try a name, a place or a word from the event.</p><button type="button" class="btn btn-soft btn-sm ev-clear-search">Clear search</button></div>`;
+    this.root.innerHTML = `<div class="ev-empty"><h3>No events match “${evEsc(this.q)}”</h3><p>${ftT("Try a name, a place or a word from the event.")}</p><button type="button" class="btn btn-soft btn-sm ev-clear-search">${ftT("Clear search")}</button></div>`;
     this.root.querySelector('.ev-clear-search').addEventListener('click', () => this.clearSearch());
   }
 
@@ -225,8 +225,8 @@ class EventsView extends FamilyTreeController {
     this.hideTip();
     if (!this.visible().length) {
       if (this.q) return this.emptySearch();
-      const add = window.FT_CAN_EDIT ? ' Or press <b>Add event</b> to add a family event.' : '';
-      this.root.innerHTML = `<div class="ev-empty"><h3>No dated events yet</h3><p>${this.events.length ? 'All event types are hidden. Turn one back on above.' : 'Add birth, anniversary or death dates to members and they appear here. Guests only see dates the tree\'s privacy settings make public.' + add}</p></div>`;
+      const add = window.FT_CAN_EDIT ? ` Or press <b>${ftT("Add event")}</b> to add a family event.` : '';
+      this.root.innerHTML = `<div class="ev-empty"><h3>${ftT("No dated events yet")}</h3><p>${this.events.length ? ftT("All event types are hidden. Turn one back on above.") : ftT("Add birth, anniversary or death dates to members and they appear here. Guests only see dates the tree's privacy settings make public.") + add}</p></div>`;
       return;
     }
     if (this.mode === 'timeline') this.renderTimeline();
@@ -239,22 +239,22 @@ class EventsView extends FamilyTreeController {
   renderTimeline() {
     const ev = this.visible().filter(e => e.date);
     if (!ev.length) {
-      this.root.innerHTML = '<div class="ev-empty"><h3>Nothing to place on the timeline</h3><p>These events have no year, so they are not on the timeline. Switch to <b>List</b> or <b>Calendar</b> to see them.</p></div>';
+      this.root.innerHTML = `<div class="ev-empty"><h3>${ftT("Nothing to place on the timeline")}</h3><p>These events have no year, so they are not on the timeline. Switch to <b>${ftT("List")}</b> or <b>${ftT("Calendar")}</b> to see them.</p></div>`;
       return;
     }
     this.root.innerHTML = `
       <div class="ev-timeline">
         <svg id="evSvg"></svg>
         <div class="ev-legend">
-          <span><i class="dot dot-birthday"></i>Born</span>
-          <span><i class="dot dot-anniversary"></i>Married</span>
-          <span><i class="dot dot-death"></i>Passed away</span>
-          ${this.custom.length ? '<span><i class="dot dot-custom"></i>Family events</span>' : ''}
+          <span><i class="dot dot-birthday"></i>${ftT("Born")}</span>
+          <span><i class="dot dot-anniversary"></i>${ftT("Married")}</span>
+          <span><i class="dot dot-death"></i>${ftT("Passed away")}</span>
+          ${this.custom.length ? `<span><i class="dot dot-custom"></i>${ftT("Family events")}</span>` : ''}
         </div>
         <div class="ev-fab">
-          <button type="button" id="evZoomIn" title="Zoom in" aria-label="Zoom in">${ICONS.plus}</button>
-          <button type="button" id="evZoomOut" title="Zoom out" aria-label="Zoom out">${ICONS.minus}</button>
-          <button type="button" id="evFit" title="Fit everything" aria-label="Fit everything">${ICONS.center}</button>
+          <button type="button" id="evZoomIn" title="${ftT("Zoom in")}" aria-label="${ftT("Zoom in")}">${ICONS.plus}</button>
+          <button type="button" id="evZoomOut" title="${ftT("Zoom out")}" aria-label="${ftT("Zoom out")}">${ICONS.minus}</button>
+          <button type="button" id="evFit" title="${ftT("Fit everything")}" aria-label="${ftT("Fit everything")}">${ICONS.center}</button>
         </div>
         <div class="ev-tip" id="evTip" hidden></div>
         <div class="ev-hint">Scroll or pinch to zoom · drag to pan · drag the strip below to jump · click a person or event to open it</div>
@@ -451,14 +451,14 @@ class EventsView extends FamilyTreeController {
           ${e.people.length ? `<span class="ev-chips">${e.people.map(p => `<button type="button" class="ev-chip" data-id="${p.id}">${evEsc(p.name)}</button>`).join('')}</span>` : ''}
         </span>
         <span class="ev-row-right">${right}${canEdit ? `<span class="ev-acts">
-          <button type="button" class="ev-act" data-edit="${c.id}" aria-label="Edit ${evEsc(c.title)}" title="Edit">${ICONS.edit}</button>
-          <button type="button" class="ev-act ev-act-del" data-del="${c.id}" aria-label="Delete ${evEsc(c.title)}" title="Delete">${EV_TRASH}</button></span>` : ''}</span>
+          <button type="button" class="ev-act" data-edit="${c.id}" aria-label="Edit ${evEsc(c.title)}" title="${ftT("Edit")}">${ICONS.edit}</button>
+          <button type="button" class="ev-act ev-act-del" data-del="${c.id}" aria-label="Delete ${evEsc(c.title)}" title="${ftT("Delete")}">${EV_TRASH}</button></span>` : ''}</span>
       </div>`;
   }
 
   renderList() {
     const ev = this.visible().filter(e => !e.approx && (!this.focusId || this.isFocus(e)));
-    if (!ev.length) { this.root.innerHTML = '<div class="ev-empty"><h3>No dated events for this person</h3><p>Clear the highlight above to see everyone.</p></div>'; return; }
+    if (!ev.length) { this.root.innerHTML = `<div class="ev-empty"><h3>${ftT("No dated events for this person")}</h3><p>${ftT("Clear the highlight above to see everyone.")}</p></div>`; return; }
     const up = ev.map(e => ({ e, ...this.upcoming(e) })).filter(u => u.days >= 0).sort((a, b) => a.days - b.days).slice(0, 12);
     const fmt = e => e.date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
     const row = (e, right) => e.type === 'custom' ? this.customRow(e, right) : `
@@ -467,7 +467,7 @@ class EventsView extends FamilyTreeController {
         <span class="ev-row-main"><b>${evEsc(this.label(e))}</b><small>${this.typeName(e)} · ${fmt(e)}</small></span>
         <span class="ev-row-right">${right}</span>
       </button>`;
-    const when = u => (u.days === 0 ? 'Today' : `in ${u.days} day${u.days === 1 ? '' : 's'}`) + (u.e.type === 'custom'
+    const when = u => (u.days === 0 ? ftT("Today") : `in ${u.days} day${u.days === 1 ? '' : 's'}`) + (u.e.type === 'custom'
       ? `<small>${u.once ? 'once' : u.years ? `${u.years} yrs` : 'every year'}</small>`
       : `<small>${u.e.type === 'death' ? `${u.years} yrs` : `turns ${u.years}`}</small>`);
     // tithi days in the next year, sorted in with the rest
@@ -478,8 +478,8 @@ class EventsView extends FamilyTreeController {
     const tRow = x => `
       <button type="button" class="ev-row ev-row-tithi" data-id="${x.t.member.id}">
         <span class="dot dot-${x.t.type}"></span>
-        <span class="ev-row-main"><b>${evEsc(x.t.member.name)}</b><small>${x.t.type === 'death' ? 'Shraddh' : 'Birthday'} by tithi · ${this.tithiName(x.t)} · ${x.next.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small></span>
-        <span class="ev-row-right">${x.days === 0 ? 'Today' : `in ${x.days} day${x.days === 1 ? '' : 's'}`}<small>tithi</small></span>
+        <span class="ev-row-main"><b>${evEsc(x.t.member.name)}</b><small>${x.t.type === 'death' ? 'Shraddh' : ftT("Birthday")} by tithi · ${this.tithiName(x.t)} · ${x.next.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small></span>
+        <span class="ev-row-right">${x.days === 0 ? ftT("Today") : `in ${x.days} day${x.days === 1 ? '' : 's'}`}<small>tithi</small></span>
       </button>`;
     const merged = [...up.map(u => ({ days: u.days, html: row(u.e, when(u)) })),
                     ...tUp.map(x => ({ days: x.days, html: tRow(x) }))].sort((a, b) => a.days - b.days).slice(0, 16);
@@ -489,7 +489,7 @@ class EventsView extends FamilyTreeController {
       const k = e.year || 'Every year, year not known';
       return (k !== year ? `<div class="ev-year">${year = k}</div>` : '') + row(e, e.year ? `${e.year}` : '');
     }).join('');
-    this.root.innerHTML = `<div class="ev-list">${upHtml ? `<h3>Coming up</h3>${upHtml}` : ''}<h3>Every event</h3>${allHtml}</div>`;
+    this.root.innerHTML = `<div class="ev-list">${upHtml ? `<h3>${ftT("Coming up")}</h3>${upHtml}` : ''}<h3>${ftT("Every event")}</h3>${allHtml}</div>`;
     this.root.querySelectorAll('.ev-row[data-id], .ev-chip[data-id]').forEach(b => b.addEventListener('click', () => {
       const m = this.familyData.find(x => x.id === Number(b.dataset.id)); if (m) this.openMember(m);
     }));
@@ -525,7 +525,7 @@ class EventsView extends FamilyTreeController {
       const evs = byDay[d] || [];
       cells += `<div class="cal-cell${isToday ? ' cal-today' : ''}${evs.length ? ' cal-has' : ''}"><span class="cal-day">${d}</span>${
         evs.map(e => e.tithi
-          ? `<button type="button" class="cal-ev cal-ev-tithi dot-bg-${e.type}" data-id="${e.member.id}" title="${e.type === 'death' ? 'Shraddh' : 'Birthday'} by tithi · ${this.tithiName(e.tithi)}">${evEsc(e.member.name)}</button>`
+          ? `<button type="button" class="cal-ev cal-ev-tithi dot-bg-${e.type}" data-id="${e.member.id}" title="${e.type === 'death' ? 'Shraddh' : ftT("Birthday")} by tithi · ${this.tithiName(e.tithi)}">${evEsc(e.member.name)}</button>`
           : e.type === 'custom'
           ? `<button type="button" class="cal-ev cal-ev-custom dot-bg-${this.dotClass(e)}${focusCls(e)}" data-cid="${e.c.id}" title="${evEsc(this.typeName(e) + ' · ' + e.title)}">${evEsc(e.title)}</button>`
           : `<button type="button" class="cal-ev dot-bg-${e.type}${focusCls(e)}" data-id="${e.member.id}" title="${evEsc(`${this.typeName(e)} · ${this.label(e)} (${e.year})`)}">${evEsc(this.label(e))}</button>`).join('')}</div>`;
@@ -534,12 +534,12 @@ class EventsView extends FamilyTreeController {
     this.root.innerHTML = `
       <div class="ev-cal">
         <div class="cal-head">
-          <button type="button" class="btn btn-soft btn-sm" id="calPrev" aria-label="Previous month">${ICONS.chevronLeft}</button>
+          <button type="button" class="btn btn-soft btn-sm" id="calPrev" aria-label="${ftT("Previous month")}">${ICONS.chevronLeft}</button>
           <h3>${title}</h3>
-          <button type="button" class="btn btn-soft btn-sm" id="calToday">Today</button>
-          <button type="button" class="btn btn-soft btn-sm" id="calNext" aria-label="Next month">${ICONS.chevronRight}</button>
+          <button type="button" class="btn btn-soft btn-sm" id="calToday">${ftT("Today")}</button>
+          <button type="button" class="btn btn-soft btn-sm" id="calNext" aria-label="${ftT("Next month")}">${ICONS.chevronRight}</button>
         </div>
-        <div class="cal-grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('')}${cells}</div>
+        <div class="cal-grid">${[ftT("Sun"),ftT("Mon"),ftT("Tue"),ftT("Wed"),ftT("Thu"),ftT("Fri"),ftT("Sat")].map(d => `<div class="cal-dow">${d}</div>`).join('')}${cells}</div>
       </div>`;
     document.getElementById('calPrev').onclick  = () => { this.calMonth.setMonth(m - 1); this.render(); };
     document.getElementById('calNext').onclick  = () => { this.calMonth.setMonth(m + 1); this.render(); };
@@ -557,7 +557,7 @@ class EventsView extends FamilyTreeController {
     const dlg = document.createElement('dialog');
     dlg.id = id; dlg.className = 'share-dialog ev-dlg';
     dlg.setAttribute('aria-labelledby', id + 'T');
-    dlg.innerHTML = `<div class="share-head"><h3 id="${id}T">${title}</h3><button type="button" class="share-x" aria-label="Close">${ICONS.close}</button></div><div class="share-body">${body}</div>`;
+    dlg.innerHTML = `<div class="share-head"><h3 id="${id}T">${title}</h3><button type="button" class="share-x" aria-label="${ftT("Close")}">${ICONS.close}</button></div><div class="share-body">${body}</div>`;
     document.body.appendChild(dlg);
     dlg.querySelector('.share-x').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -573,7 +573,7 @@ class EventsView extends FamilyTreeController {
       ${c.place ? `<p class="ev-dlg-line">${ICONS.pin} ${evEsc(c.place)}</p>` : ''}
       ${c.note ? `<p class="ev-dlg-note">${evEsc(c.note)}</p>` : ''}
       ${e.people.length ? `<div class="ev-chips">${e.people.map(p => `<button type="button" class="ev-chip" data-id="${p.id}">${evEsc(p.name)}</button>`).join('')}</div>` : ''}
-      ${window.FT_CAN_EDIT ? `<div class="share-row ev-dlg-acts"><button type="button" class="btn btn-soft" data-edit="${c.id}">${ICONS.edit} Edit</button><button type="button" class="btn btn-soft ev-act-del" data-del="${c.id}">${EV_TRASH} Delete</button></div>` : ''}`);
+      ${window.FT_CAN_EDIT ? `<div class="share-row ev-dlg-acts"><button type="button" class="btn btn-soft" data-edit="${c.id}">${ICONS.edit} ${ftT("Edit")}</button><button type="button" class="btn btn-soft ev-act-del" data-del="${c.id}">${EV_TRASH} ${ftT("Delete")}</button></div>` : ''}`);
     dlg.querySelectorAll('.ev-chip').forEach(b => b.addEventListener('click', () => {
       const m = this.familyData.find(x => x.id === Number(b.dataset.id)); dlg.close(); if (m) this.openMember(m);
     }));
@@ -586,30 +586,30 @@ class EventsView extends FamilyTreeController {
     const dateVal = c ? (noYear ? new Date().getFullYear() + c.date.slice(1) : c.date) : '';
     const picked = new Set(c ? c.people : []);
     const err = f => `<p class="ev-err" id="evErr-${f}" hidden></p>`;
-    const dlg = this.dialog('evForm', c ? 'Edit family event' : 'Add a family event', `
+    const dlg = this.dialog('evForm', c ? ftT("Edit family event") : ftT("Add a family event"), `
       <form class="ev-form" novalidate>
-        <label class="ev-f"><span>Name</span><input name="title" maxlength="120" required placeholder="Diwali puja at Nani's house" aria-describedby="evErr-title" value="${c ? evEsc(c.title) : ''}">${err('title')}</label>
+        <label class="ev-f"><span>${ftT("Name")}</span><input name="title" maxlength="120" required placeholder="${ftT("Diwali puja at Nani's house")}" aria-describedby="evErr-title" value="${c ? evEsc(c.title) : ''}">${err('title')}</label>
         <div class="ev-f-row">
-          <label class="ev-f"><span>Kind</span><select name="kind" aria-describedby="evErr-kind">${Object.entries(EV_KINDS).map(([k, v]) => `<option value="${k}"${(c ? c.kind : 'celebration') === k ? ' selected' : ''}>${k === 'other' ? 'Other' : v.label}</option>`).join('')}</select>${err('kind')}</label>
-          <label class="ev-f"><span>Date</span><input type="date" name="date" required aria-describedby="evErr-date" value="${dateVal}">${err('date')}</label>
+          <label class="ev-f"><span>${ftT("Kind")}</span><select name="kind" aria-describedby="evErr-kind">${Object.entries(EV_KINDS).map(([k, v]) => `<option value="${k}"${(c ? c.kind : 'celebration') === k ? ' selected' : ''}>${k === 'other' ? ftT("Other") : v.label}</option>`).join('')}</select>${err('kind')}</label>
+          <label class="ev-f"><span>${ftT("Date")}</span><input type="date" name="date" required aria-describedby="evErr-date" value="${dateVal}">${err('date')}</label>
         </div>
         <div class="ev-f-checks">
-          <label class="chip-check"><input type="checkbox" name="yearly"${c && c.yearly ? ' checked' : ''}> Repeats every year</label>
-          <label class="chip-check"><input type="checkbox" name="noyear"${noYear ? ' checked' : ''}${c && c.yearly ? '' : ' disabled'}> Year not known</label>
+          <label class="chip-check"><input type="checkbox" name="yearly"${c && c.yearly ? ' checked' : ''}> ${ftT("Repeats every year")}</label>
+          <label class="chip-check"><input type="checkbox" name="noyear"${noYear ? ' checked' : ''}${c && c.yearly ? '' : ' disabled'}> ${ftT("Year not known")}</label>
         </div>
         <fieldset class="ev-f ev-people" aria-describedby="evErr-people">
-          <legend>People <small>(optional)</small></legend>
+          <legend>${ftT("People")} <small>${ftT("(optional)")}</small></legend>
           <div class="ev-chips ev-picked" aria-live="polite"></div>
-          <input type="search" class="ev-pick-q" placeholder="Find a person" aria-label="Find a person to add" autocomplete="off">
+          <input type="search" class="ev-pick-q" placeholder="${ftT("Find a person")}" aria-label="${ftT("Find a person to add")}" autocomplete="off">
           <div class="ev-pick-list"></div>
           ${err('people')}
         </fieldset>
-        <label class="ev-f"><span>Place <small>(optional)</small></span><input name="place" maxlength="255" aria-describedby="evErr-place" value="${c ? evEsc(c.place) : ''}">${err('place')}</label>
-        <label class="ev-f"><span>Note <small>(optional)</small></span><textarea name="note" rows="3" maxlength="2000" aria-describedby="evErr-note">${c ? evEsc(c.note) : ''}</textarea>${err('note')}</label>
+        <label class="ev-f"><span>${ftT("Place")} <small>${ftT("(optional)")}</small></span><input name="place" maxlength="255" aria-describedby="evErr-place" value="${c ? evEsc(c.place) : ''}">${err('place')}</label>
+        <label class="ev-f"><span>${ftT("Note")} <small>${ftT("(optional)")}</small></span><textarea name="note" rows="3" maxlength="2000" aria-describedby="evErr-note">${c ? evEsc(c.note) : ''}</textarea>${err('note')}</label>
         <p class="ev-err" id="evErr-form" role="alert" hidden></p>
         <div class="share-row ev-dlg-acts">
-          <button type="button" class="btn btn-soft" data-cancel>Cancel</button>
-          <button type="submit" class="btn btn-cta">${c ? 'Save changes' : 'Add event'}</button>
+          <button type="button" class="btn btn-soft" data-cancel>${ftT("Cancel")}</button>
+          <button type="submit" class="btn btn-cta">${c ? ftT("Save changes") : ftT("Add event")}</button>
         </div>
       </form>`);
     const form = dlg.querySelector('form');
@@ -629,7 +629,7 @@ class EventsView extends FamilyTreeController {
       const s = q.value.trim().toLowerCase();
       const hits = people.filter(m => !s || String(m.name).toLowerCase().includes(s));
       list.innerHTML = hits.slice(0, 40).map(m => `<label class="ev-pick"><input type="checkbox" value="${m.id}"${picked.has(m.id) ? ' checked' : ''}> ${evEsc(m.name)}</label>`).join('')
-        + (hits.length > 40 ? `<p class="ev-pick-more">${hits.length - 40} more. Type to narrow the list.</p>` : '') + (hits.length ? '' : '<p class="ev-pick-more">Nobody by that name.</p>');
+        + (hits.length > 40 ? `<p class="ev-pick-more">${hits.length - 40} more. Type to narrow the list.</p>` : '') + (hits.length ? '' : `<p class="ev-pick-more">${ftT("Nobody by that name.")}</p>`);
       list.querySelectorAll('input').forEach(i => i.addEventListener('change', () => { i.checked ? picked.add(Number(i.value)) : picked.delete(Number(i.value)); drawPicked(); }));
     };
     q.addEventListener('input', drawList);
@@ -647,8 +647,8 @@ class EventsView extends FamilyTreeController {
       dlg.querySelectorAll('.ev-err').forEach(p => { p.hidden = true; p.textContent = ''; });
       form.querySelectorAll('[aria-invalid]').forEach(i => i.removeAttribute('aria-invalid'));
       const f = form.elements;
-      if (!f.title.value.trim()) return showErr('title', 'Give the event a name.');
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date.value)) return showErr('date', 'Choose a date.');
+      if (!f.title.value.trim()) return showErr('title', ftT("Give the event a name."));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date.value)) return showErr('date', ftT("Choose a date."));
       const body = { title: f.title.value.trim(), kind: f.kind.value, yearly: f.yearly.checked,
         date: f.noyear.checked ? '--' + f.date.value.slice(5) : f.date.value,
         people: [...picked], place: f.place.value.trim(), note: f.note.value.trim() };
@@ -660,12 +660,12 @@ class EventsView extends FamilyTreeController {
         const d = await r.json().catch(() => ({}));
         if (!r.ok) {
           btn.disabled = false;
-          return showErr(d.field || 'form', r.status === 401 ? 'You are signed out. Sign in again to save.' : (d.error || 'Could not save the event. Please try again.'));
+          return showErr(d.field || 'form', r.status === 401 ? ftT("You are signed out. Sign in again to save.") : (d.error || 'Could not save the event. Please try again.'));
         }
         if (c) this.custom = this.custom.map(x => x.id === d.id ? d : x); else this.custom.push(d);
         dlg.close();
         this.buildEvents(); this.render(); this.updateChip();
-      } catch (e) { btn.disabled = false; showErr('form', 'Could not reach the server. Check your connection and try again.'); }
+      } catch (e) { btn.disabled = false; showErr('form', ftT("Could not reach the server. Check your connection and try again.")); }
     });
   }
 
@@ -677,7 +677,7 @@ class EventsView extends FamilyTreeController {
       this.custom = this.custom.filter(x => x.id !== c.id);
       if (dlg) dlg.close();
       this.buildEvents(); this.render(); this.updateChip();
-    } catch (e) { alert('Could not reach the server. Check your connection and try again.'); }
+    } catch (e) { alert(ftT("Could not reach the server. Check your connection and try again.")); }
   }
 
   onThemeChange() { if (this.mode === 'timeline') this.render(); }

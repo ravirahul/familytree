@@ -76,15 +76,15 @@
       loc.textContent = x.name_local || ''; loc.hidden = !x.name_local;
     }
     // approximate dates fill Born / Died when there's no exact date
-    if (!m.birth_date && x.birth_approx) show('mpDob', 'Born', 'mpDob', esc(approxLabel(x.birth_approx)));
-    if (!m.death_date && x.death_approx) show('mpDod', 'Died', 'mpDod', esc(approxLabel(x.death_approx)));
+    if (!m.birth_date && x.birth_approx) show('mpDob', ftT("Born"), 'mpDob', esc(approxLabel(x.birth_approx)));
+    if (!m.death_date && x.death_approx) show('mpDod', ftT("Died"), 'mpDod', esc(approxLabel(x.death_approx)));
     // Hindu dates: typed by hand, else worked out from the exact date
     const bt = x.birth_tithi ? tithiLabel(x.birth_tithi) : (autoTithi() ? tithiOfDate(m.birth_date) : '');
     const dt = x.death_tithi ? tithiLabel(x.death_tithi) : (autoTithi() ? tithiOfDate(m.death_date) : '');
     show('mpBirthTithi', 'Born (tithi)', 'mpDob', bt ? esc(bt) : '');
     show('mpDeathTithi', 'Shraddh tithi', 'mpDod', dt ? esc(dt) : '');
     // roots
-    show('mpNative', 'Native place', 'mpPob', x.native_place ? esc(x.native_place) : '');
+    show('mpNative', ftT("Native place"), 'mpPob', x.native_place ? esc(x.native_place) : '');
     show('mpGotra', 'Gotra', 'mpNative', x.gotra ? esc(x.gotra) : '');
     // adoptive / step parents
     for (const [k, id] of [['father_kind', 'mpFather'], ['mother_kind', 'mpMother']]) {
@@ -102,8 +102,8 @@
     });
     // sources
     const src = Array.isArray(x.sources) ? x.sources : [];
-    show('mpSources', 'Sources', 'mpWiki', src.length ? '<ol class="mp-sources">' + src.map(s => {
-      const what = { birth: 'Birth', death: 'Death', marriage: 'Marriage', name: 'Name', place: 'Place', parents: 'Parents', other: '' }[s.fact] || '';
+    show('mpSources', ftT("Sources"), 'mpWiki', src.length ? '<ol class="mp-sources">' + src.map(s => {
+      const what = { birth: ftT("Birth"), death: ftT("Death"), marriage: ftT("Marriage"), name: ftT("Name"), place: ftT("Place"), parents: ftT("Parents"), other: '' }[s.fact] || '';
       const title = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.title || s.url)}</a>` : esc(s.title || '');
       return `<li>${what ? `<b>${what}:</b> ` : ''}${title}${s.page ? `, ${esc(s.page)}` : ''}${s.note ? `<small>${esc(s.note)}</small>` : ''}</li>`;
     }).join('') + '</ol>' : '');
@@ -112,15 +112,15 @@
   /* ── the edit window ───────────────────────────────────────────────────── */
 
   const opts = (list, sel) => list.map(([v, t]) => `<option value="${v}"${String(v) === String(sel ?? '') ? ' selected' : ''}>${t}</option>`).join('');
-  const Q = [['', 'Exact date'], ['abt', 'About'], ['bef', 'Before'], ['aft', 'After'], ['bet', 'Between'], ['year', 'Only the year']];
+  const Q = [['', ftT("Exact date")], ['abt', ftT("About")], ['bef', ftT("Before")], ['aft', ftT("After")], ['bet', ftT("Between")], ['year', ftT("Only the year")]];
 
   function approxHtml(key, a) {
     a = a || {};
     return `<div class="mx-approx" data-approx="${key}">
-      <label class="mx-inline"><span>If you don't know the exact date</span>
+      <label class="mx-inline"><span>${ftT("If you don't know the exact date")}</span>
         <select class="mem-edit-select mx-q">${opts(Q, a.q || '')}</select></label>
-      <input type="number" class="mem-edit-input mx-y" min="1" max="2999" placeholder="Year" value="${a.y || ''}" ${a.q ? '' : 'hidden'} aria-label="Year">
-      <input type="number" class="mem-edit-input mx-y2" min="1" max="2999" placeholder="and year" value="${a.y2 || ''}" ${a.q === 'bet' ? '' : 'hidden'} aria-label="Second year">
+      <input type="number" class="mem-edit-input mx-y" min="1" max="2999" placeholder="${ftT("Year")}" value="${a.y || ''}" ${a.q ? '' : 'hidden'} aria-label="${ftT("Year")}">
+      <input type="number" class="mem-edit-input mx-y2" min="1" max="2999" placeholder="${ftT("and year")}" value="${a.y2 || ''}" ${a.q === 'bet' ? '' : 'hidden'} aria-label="${ftT("Second year")}">
     </div>`;
   }
   function tithiHtml(key, t, label) {
@@ -130,7 +130,7 @@
     return `<details class="mx-tithi" data-tithi="${key}"${t.m ? ' open' : ''}>
       <summary>${label} <span class="mx-tithi-auto"></span></summary>
       <div class="mx-row">
-        <select class="mem-edit-select mx-m" aria-label="Month">${opts([['', 'Month (maas)'], ...masas], t.m)}</select>
+        <select class="mem-edit-select mx-m" aria-label="${ftT("Month")}">${opts([['', 'Month (maas)'], ...masas], t.m)}</select>
         <select class="mem-edit-select mx-p" aria-label="Fortnight">${opts([['', 'Paksha'], ['S', 'Shukla'], ['K', 'Krishna']], t.p)}</select>
         <select class="mem-edit-select mx-t" aria-label="Tithi">${opts([['', 'Tithi'], ...tithis], t.t)}</select>
         <input type="number" class="mem-edit-input mx-vs" min="1000" max="3000" placeholder="Samvat year" value="${t.vs || ''}" aria-label="Vikram Samvat year">
@@ -147,24 +147,24 @@
       const who = (all.find(n => n.id === id) || {}).name || 'Partner';
       return `<div class="mx-partner" data-partner="${id}">
         <b>${esc(who)}</b>
-        <label><span>Married</span><input type="date" class="mem-edit-input mx-married" value="${p.married || ''}"></label>
-        <label><span>Ended</span><select class="mem-edit-select mx-end">${opts([['', 'Still together'], ['divorce', 'Divorced'], ['separated', 'Separated'], ['widowed', 'Widowed']], p.end)}</select></label>
-        <label class="mx-ended"${p.end ? '' : ' hidden'}><span>On</span><input type="date" class="mem-edit-input mx-ended-d" value="${p.ended || ''}"></label>
+        <label><span>${ftT("Married")}</span><input type="date" class="mem-edit-input mx-married" value="${p.married || ''}"></label>
+        <label><span>${ftT("Ended")}</span><select class="mem-edit-select mx-end">${opts([['', ftT("Still together")], ['divorce', ftT("Divorced")], ['separated', ftT("Separated")], ['widowed', ftT("Widowed")]], p.end)}</select></label>
+        <label class="mx-ended"${p.end ? '' : ' hidden'}><span>${ftT("On")}</span><input type="date" class="mem-edit-input mx-ended-d" value="${p.ended || ''}"></label>
       </div>`;
-    }).join('') : '<small class="mx-hint">Pick a partner above to add the wedding date or a divorce.</small>';
+    }).join('') : `<small class="mx-hint">${ftT("Pick a partner above to add the wedding date or a divorce.")}</small>`;
   }
   function readPartner(r) {
     return { married: r.querySelector('.mx-married').value || null, end: r.querySelector('.mx-end').value || null, ended: r.querySelector('.mx-ended-d').value || null };
   }
   function sourceRow(s) {
     s = s || {};
-    const facts = [['birth', 'Birth'], ['death', 'Death'], ['marriage', 'Marriage'], ['name', 'Name'], ['place', 'Place'], ['parents', 'Parents'], ['other', 'Other']];
+    const facts = [['birth', ftT("Birth")], ['death', ftT("Death")], ['marriage', ftT("Marriage")], ['name', ftT("Name")], ['place', ftT("Place")], ['parents', ftT("Parents")], ['other', ftT("Other")]];
     return `<div class="mx-source">
-      <select class="mem-edit-select mx-fact" aria-label="What it proves">${opts(facts, s.fact || 'birth')}</select>
-      <input type="text" class="mem-edit-input mx-title" placeholder="e.g. School leaving certificate" value="${esc(s.title)}" aria-label="Source">
-      <input type="url" class="mem-edit-input mx-url" placeholder="Link (optional)" value="${esc(s.url)}" aria-label="Link">
-      <input type="text" class="mem-edit-input mx-note" placeholder="Note or page (optional)" value="${esc(s.note || s.page)}" aria-label="Note">
-      <button type="button" class="btn btn-ghost btn-sm mx-del" aria-label="Remove this source">&times;</button>
+      <select class="mem-edit-select mx-fact" aria-label="${ftT("What it proves")}">${opts(facts, s.fact || 'birth')}</select>
+      <input type="text" class="mem-edit-input mx-title" placeholder="${ftT("e.g. School leaving certificate")}" value="${esc(s.title)}" aria-label="${ftT("Source")}">
+      <input type="url" class="mem-edit-input mx-url" placeholder="${ftT("Link (optional)")}" value="${esc(s.url)}" aria-label="${ftT("Link")}">
+      <input type="text" class="mem-edit-input mx-note" placeholder="${ftT("Note or page (optional)")}" value="${esc(s.note || s.page)}" aria-label="${ftT("Note")}">
+      <button type="button" class="btn btn-ghost btn-sm mx-del" aria-label="${ftT("Remove this source")}">&times;</button>
     </div>`;
   }
 
@@ -174,12 +174,12 @@
     const after = (el, html) => { if (el) el.insertAdjacentHTML('afterend', html); };
     // roots, after Identity & Status
     after(sections[1], `<div class="mem-edit-section" id="mxRoots">
-      <div class="mem-edit-section-title">Name & roots</div>
+      <div class="mem-edit-section-title">${ftT("Name & roots")}</div>
       <div class="mem-edit-row">
-        <div class="mem-edit-fg"><label for="mxNameLocal">Name in Hindi (or another script)</label><input type="text" id="mxNameLocal" class="mem-edit-input" lang="hi" value="${esc(x.name_local)}" placeholder="e.g. मोहन कर्ण"></div>
+        <div class="mem-edit-fg"><label for="mxNameLocal">${ftT("Name in Hindi (or another script)")}</label><input type="text" id="mxNameLocal" class="mem-edit-input" lang="hi" value="${esc(x.name_local)}" placeholder="e.g. मोहन कर्ण"></div>
         <div class="mem-edit-fg"><label for="mxGotra">Gotra</label><input type="text" id="mxGotra" class="mem-edit-input" value="${esc(x.gotra)}" placeholder="e.g. Kashyap"></div>
       </div>
-      <div class="mem-edit-fg"><label for="mxNative">Native village / place (gaon)</label><input type="text" id="mxNative" class="mem-edit-input" value="${esc(x.native_place)}" placeholder="e.g. Madhubani, Bihar, India"></div>
+      <div class="mem-edit-fg"><label for="mxNative">${ftT("Native village / place (gaon)")}</label><input type="text" id="mxNative" class="mem-edit-input" value="${esc(x.native_place)}" placeholder="e.g. Madhubani, Bihar, India"></div>
     </div>`);
     // approximate and Hindu dates
     const bd = modal.querySelector('#memEditBirthDate'), dd = modal.querySelector('#memEditDeathDate');
@@ -200,10 +200,10 @@
     autoT(bd, 'birth'); autoT(dd, 'death');
     // adoptive / step parents
     const fid = modal.querySelector('#memEditFid');
-    const kinds = [['', 'Birth parent'], ['adoptive', 'Adoptive'], ['step', 'Step'], ['foster', 'Foster']];
+    const kinds = [['', ftT("Birth parent")], ['adoptive', ftT("Adoptive")], ['step', ftT("Step")], ['foster', ftT("Foster")]];
     after(fid && fid.closest('.mem-edit-row'), `<div class="mem-edit-row mx-kinds">
-      <div class="mem-edit-fg"><label for="mxFatherKind">Father is</label><select id="mxFatherKind" class="mem-edit-select">${opts(kinds, x.father_kind)}</select></div>
-      <div class="mem-edit-fg"><label for="mxMotherKind">Mother is</label><select id="mxMotherKind" class="mem-edit-select">${opts(kinds, x.mother_kind)}</select></div>
+      <div class="mem-edit-fg"><label for="mxFatherKind">${ftT("Father is")}</label><select id="mxFatherKind" class="mem-edit-select">${opts(kinds, x.father_kind)}</select></div>
+      <div class="mem-edit-fg"><label for="mxMotherKind">${ftT("Mother is")}</label><select id="mxMotherKind" class="mem-edit-select">${opts(kinds, x.mother_kind)}</select></div>
     </div>`);
     // partnership dates, kept in step with the spouse pickers
     const list = modal.querySelector('#memEditSpousesList');
@@ -226,10 +226,10 @@
     const bio = modal.querySelector('#memEditWiki');
     const bioSec = bio && bio.closest('.mem-edit-section');
     if (bioSec) bioSec.insertAdjacentHTML('beforebegin', `<div class="mem-edit-section" id="mxSources">
-      <div class="mem-edit-section-title">Sources</div>
-      <small class="mx-hint">Where a fact comes from: a certificate, a family register, a gravestone, Grandma's memory.</small>
+      <div class="mem-edit-section-title">${ftT("Sources")}</div>
+      <small class="mx-hint">${ftT("Where a fact comes from: a certificate, a family register, a gravestone, Grandma's memory.")}</small>
       <div class="mx-source-list">${(x.sources || []).map(sourceRow).join('')}</div>
-      <button type="button" class="btn btn-ghost btn-sm" id="mxAddSource">+ Add a source</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="mxAddSource">${ftT("+ Add a source")}</button>
     </div>`);
     const sl = modal.querySelector('.mx-source-list');
     modal.querySelector('#mxAddSource')?.addEventListener('click', () => { sl.insertAdjacentHTML('beforeend', sourceRow()); sl.lastElementChild.querySelector('.mx-title').focus(); });

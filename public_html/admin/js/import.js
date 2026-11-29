@@ -37,7 +37,7 @@ async function importPreview() {
     const s = d.stats;
     const box = document.getElementById('impPreview');
     box.innerHTML = `<dl>
-        <div><dt>People</dt><dd>${s.people.toLocaleString()}</dd></div>
+        <div><dt>${ftT("People")}</dt><dd>${s.people.toLocaleString()}</dd></div>
         <div><dt>Exact births</dt><dd>${s.exact_births.toLocaleString()}</dd></div>
         <div><dt>Places</dt><dd>${s.places.toLocaleString()}</dd></div></dl>
       <div>${impEsc(d.format)}${s.families != null ? ` · ${s.families.toLocaleString()} families` : ''}${s.photos ? ` · ${s.photos} online photo${s.photos === 1 ? '' : 's'}` : ''}${s.approximate_dates ? ` · ${s.approximate_dates} approximate dates kept in biographies` : ''}</div>
@@ -61,5 +61,5 @@ async function importRun() {
     if (typeof fetchMembers === 'function') fetchMembers();
     setTimeout(() => document.getElementById('importDialog').close(), 1800);
   } catch (e) { impMsg(e.message, false); go.disabled = false; }
-  go.textContent = 'Import';
+  go.textContent = ftT("Import");
 }

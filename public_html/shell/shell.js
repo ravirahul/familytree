@@ -48,12 +48,12 @@ window.updateFullscreenUI = function(isFullscreen) {
   if (fsBtn) {
     fsBtn.innerHTML = isFullscreen
       ? `${ICONS.minimize} Exit fullscreen`
-      : `${ICONS.maximize} Fullscreen`;
+      : `${ICONS.maximize} ${ftT("Fullscreen")}`;
   }
   const fabBtn = document.getElementById('fabFullscreen');
   if (fabBtn) {
     fabBtn.innerHTML = isFullscreen ? ICONS.minimize : ICONS.maximize;
-    fabBtn.title = isFullscreen ? 'Exit Fullscreen (Esc)' : 'Toggle Fullscreen';
+    fabBtn.title = isFullscreen ? ftT("Exit Fullscreen (Esc)") : ftT("Toggle Fullscreen");
     fabBtn.setAttribute('aria-label', fabBtn.title);
   }
 };
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const view = root.dataset.view || 'custom'; // 'custom' | 'd3'
 
   // Phase 4: use injected tree name when available
-  const treeName  = (typeof window !== 'undefined' && window.FT_TREE_NAME) ? window.FT_TREE_NAME : 'Family Tree';
+  const treeName  = (typeof window !== 'undefined' && window.FT_TREE_NAME) ? window.FT_TREE_NAME : ftT("Family Tree");
   const treeSlug  = (typeof window !== 'undefined' && window.FT_TREE_SLUG) ? window.FT_TREE_SLUG : '';
 
   const viewTitle = view === 'd3' ? treeName + ' · Lineage' : treeName;
@@ -78,14 +78,14 @@ document.addEventListener('DOMContentLoaded', () => {
     : 'Full family tree — couples, children, all branches. Read-only.';
   const viewHint = view === 'd3'
     ? 'This chart only shows lineages from father side using D3.'
-    : 'Click any person to see details. Use search to jump to any member.';
+    : ftT("Click any person to see details. Use search to jump to any member.");
 
   // Render shell
   root.innerHTML = `
     <div class="app-shell">
       <header class="app-header">
         <div class="title-block">
-          <a href="/" class="title-icon ${emblemHtml ? 'has-emblem' : ''}" title="FamilyTree home" aria-label="FamilyTree home">${emblemHtml || FT_LOGO}</a>
+          <a href="/" class="title-icon ${emblemHtml ? 'has-emblem' : ''}" title="${ftT("FamilyTree home")}" aria-label="${ftT("FamilyTree home")}">${emblemHtml || FT_LOGO}</a>
           <div>
             <h1>${viewTitle}</h1>
             <div class="stat-chips">
@@ -98,28 +98,28 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" class="hdr-menu-btn" id="hdrMenuBtn" aria-label="${ftT("Open menu")}" aria-expanded="false" aria-controls="hdrMenu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
-        ${(typeof window !== 'undefined' && window.FT_EMBED) ? `<a class="btn btn-ghost btn-sm embed-open" href="/tree/${treeSlug}${view === 'custom' ? '' : '/' + view}" target="_blank" rel="noopener">Open full tree ↗</a>` : ''}
+        ${(typeof window !== 'undefined' && window.FT_EMBED) ? `<a class="btn btn-ghost btn-sm embed-open" href="/tree/${treeSlug}${view === 'custom' ? '' : '/' + view}" target="_blank" rel="noopener">${ftT("Open full tree ↗")}</a>` : ''}
         <div class="header-right" id="hdrMenu">
           ${(typeof window !== 'undefined' && window.FT_CAN_EDIT) ? `
-            <button id="btnBuilderMode" class="btn btn-sm btn-builder" title="Toggle interactive flowchart editing">
+            <button id="btnBuilderMode" class="btn btn-sm btn-builder" title="${ftT("Toggle interactive flowchart editing")}">
               ${ICONS.tools} <span id="builderModeLabel">${ftT("Build Mode")}</span>
             </button>
           ` : ''}
-          ${(treeSlug && !window.FT_EMBED) ? `<a href="/tree/${treeSlug}/poster" class="btn btn-ghost btn-sm" title="Print a poster or a family book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg> <span>${ftT("Print")}</span></a>` : ''}
+          ${(treeSlug && !window.FT_EMBED) ? `<a href="/tree/${treeSlug}/poster" class="btn btn-ghost btn-sm" title="${ftT("Print a poster or a family book")}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg> <span>${ftT("Print")}</span></a>` : ''}
           <button id="shareBtn" class="btn btn-ghost btn-sm" title="${ftT("Share this tree")}">${ICONS.share} <span>${ftT("Share")}</span></button>
           <button id="themeToggle" class="btn btn-ghost btn-sm" title="${ftT("Switch light / dark theme")}">${ICONS.theme}</button>
           <a class="btn btn-ghost btn-sm" href="${window.ftLanguageUrl}" lang="${document.documentElement.lang === 'vi' ? 'en' : 'vi'}">${document.documentElement.lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
           ${(typeof window !== 'undefined' && window.FT_CAN_EDIT) ? `
-            <a href="/admin/" class="btn btn-ghost btn-sm" title="Admin panel">${ICONS.admin} ${ftT("Admin")}</a>
+            <a href="/admin/" class="btn btn-ghost btn-sm" title="${ftT("Admin panel")}">${ICONS.admin} ${ftT("Admin")}</a>
           ` : `
-            <a href="/admin/" class="btn btn-ghost btn-sm" title="Log in to edit">${ICONS.key} ${ftT("Log in")}</a>
+            <a href="/admin/" class="btn btn-ghost btn-sm" title="${ftT("Log in to edit")}">${ICONS.key} ${ftT("Log in")}</a>
           `}
         </div>
       </header>
 
       <div id="quickTip" class="quick-tip" hidden>
         <span>${ICONS.lightbulb} ${ftT(CONFIG.MESSAGES.quickTip || viewHint)}</span>
-        <button type="button" id="quickTipClose" aria-label="Dismiss tip">${ICONS.close}</button>
+        <button type="button" id="quickTipClose" aria-label="${ftT("Dismiss tip")}">${ICONS.close}</button>
       </div>
 
       <div class="toolbar-row">
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </form>
           </div>
-          <div class="tree-fab" aria-label="Tree zoom controls">
+          <div class="tree-fab" aria-label="${ftT("Tree zoom controls")}">
             <button type="button" id="fabZoomIn" title="${ftT("Zoom in")}" aria-label="${ftT("Zoom in")}">${ICONS.plus}</button>
             <button type="button" id="fabZoomOut" title="${ftT("Zoom out")}" aria-label="${ftT("Zoom out")}">${ICONS.minus}</button>
             <button type="button" id="fabFit" title="${ftT("Fit to screen")}" aria-label="${ftT("Fit to screen")}">${ICONS.center}</button>
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hdrBtn.addEventListener('click', () => {
       const open = hdr.classList.toggle('menu-open');
       hdrBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      hdrBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      hdrBtn.setAttribute('aria-label', open ? ftT("Close menu") : ftT("Open menu"));
     });
     document.addEventListener('click', (e) => {
       if (hdr.classList.contains('menu-open') && !hdr.contains(e.target)) hdr.classList.remove('menu-open');
@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderSuggestions(matches) {
       if (!searchSuggestions) return;
       if (!matches || matches.length === 0) {
-        searchSuggestions.innerHTML = '<div class="search-no-results">No relatives found</div>';
+        searchSuggestions.innerHTML = `<div class="search-no-results">${ftT("No relatives found")}</div>`;
         searchSuggestions.hidden = false;
         activeSuggestionIndex = -1;
         return;
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
       searchSuggestions.innerHTML = matches.slice(0, 8).map((m, idx) => {
         const nick = m.nickname ? ` <span class="sugg-nick">"${esc(m.nickname)}"</span>` : '';
         const b = m.birth_date ? String(m.birth_date).substring(0, 4) : '';
-        const d = m.death_date ? String(m.death_date).substring(0, 4) : (m.is_alive ? 'Present' : '');
+        const d = m.death_date ? String(m.death_date).substring(0, 4) : (m.is_alive ? ftT("Present") : '');
         const dates = (b || d) ? `<span class="sugg-dates">${b ? b : ''}${d ? ' – ' + d : ''}</span>` : '';
         const initial = (m.name || '?').charAt(0).toUpperCase();
         const avatarHtml = m.img
@@ -477,30 +477,30 @@ function openShareDialog() {
     dlg.innerHTML = `
       <div class="share-head"><h3 id="shareTitle">${ftT("Share this tree")}</h3><button type="button" class="share-x" aria-label="${ftT("Close")}">${ICONS.close}</button></div>
       <div class="share-body">
-        <label class="share-label" for="shareLink">Link</label>
-        <div class="share-row"><input id="shareLink" readonly><button type="button" class="btn btn-soft" data-copy="shareLink">Copy</button></div>
+        <label class="share-label" for="shareLink">${ftT("Link")}</label>
+        <div class="share-row"><input id="shareLink" readonly><button type="button" class="btn btn-soft" data-copy="shareLink">${ftT("Copy")}</button></div>
         <div class="share-row share-apps">
           <a class="btn btn-soft" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
-          ${navigator.share ? '<button type="button" class="btn btn-soft" id="shareNative">More apps</button>' : ''}
+          ${navigator.share ? `<button type="button" class="btn btn-soft" id="shareNative">${ftT("More apps")}</button>` : ''}
         </div>
         <hr>
-        <h4>Embed on your website</h4>
+        <h4>${ftT("Embed on your website")}</h4>
         <p class="share-note">Paste this into any page: a blog, a family website, Notion, WordPress, Google Sites. Only public and unlisted trees can be embedded.</p>
         <div class="share-opts">
-          <label>View <select id="embView"><option value="">${ftT("Tree")}</option><option value="events">Timeline</option><option value="map">${ftT("Map")}</option><option value="memories">${ftT("Memories")}</option><option value="relation">How are we related</option></select></label>
-          <label>Theme <select id="embTheme"><option value="">Visitor's choice</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-          <label>Look <select id="embLook"><option value="">The family's look</option>${Object.entries(window.FT_TREE_THEMES || {}).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select></label>
-          <label>Height <select id="embHeight"><option>480</option><option selected>600</option><option>760</option></select></label>
+          <label>${ftT("View")} <select id="embView"><option value="">${ftT("Tree")}</option><option value="events">${ftT("Timeline")}</option><option value="map">${ftT("Map")}</option><option value="memories">${ftT("Memories")}</option><option value="relation">${ftT("How are we related")}</option></select></label>
+          <label>${ftT("Theme")} <select id="embTheme"><option value="">${ftT("Visitor's choice")}</option><option value="light">${ftT("Light")}</option><option value="dark">${ftT("Dark")}</option></select></label>
+          <label>${ftT("Look")} <select id="embLook"><option value="">${ftT("The family's look")}</option>${Object.entries(window.FT_TREE_THEMES || {}).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join('')}</select></label>
+          <label>${ftT("Height")} <select id="embHeight"><option>480</option><option selected>600</option><option>760</option></select></label>
         </div>
         <textarea id="embCode" rows="4" readonly></textarea>
-        <div class="share-row"><button type="button" class="btn btn-soft" data-copy="embCode">Copy code</button><a id="embPreview" target="_blank" rel="noopener">Preview</a></div>
+        <div class="share-row"><button type="button" class="btn btn-soft" data-copy="embCode">${ftT("Copy code")}</button><a id="embPreview" target="_blank" rel="noopener">${ftT("Preview")}</a></div>
       </div>`;
     document.body.appendChild(dlg);
     dlg.querySelector('.share-x').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     dlg.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
       const el = document.getElementById(b.dataset.copy);
-      navigator.clipboard.writeText(el.value).then(() => { const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = t, 1600); })
+      navigator.clipboard.writeText(el.value).then(() => { const t = b.textContent; b.textContent = ftT("Copied"); setTimeout(() => b.textContent = t, 1600); })
         .catch(() => { el.select(); });
     }));
     const upd = () => {
@@ -528,10 +528,10 @@ function openShareDialog() {
 function generateViewTabs(view, slug) {
   const base = (window.FT_EMBED ? '/embed/' : '/tree/') + slug;
   const tabs = [
-    { key: 'custom',   href: base,               icon: ICONS.tree,     label: 'Tree' },
-    { key: 'events',   href: base + '/events',   icon: ICONS.calendar, label: 'Events' },
-    { key: 'map',      href: base + '/map',      icon: ICONS.globe,    label: 'Map' },
-    { key: 'memories', href: base + '/memories', icon: ICONS.book,     label: 'Memories' },
+    { key: 'custom',   href: base,               icon: ICONS.tree,     label: ftT("Tree") },
+    { key: 'events',   href: base + '/events',   icon: ICONS.calendar, label: ftT("Events") },
+    { key: 'map',      href: base + '/map',      icon: ICONS.globe,    label: ftT("Map") },
+    { key: 'memories', href: base + '/memories', icon: ICONS.book,     label: ftT("Memories") },
   ];
   return `<nav class="view-tabs" aria-label="${ftT("Tree sections")}">${tabs.map(t =>
     `<a href="${t.href}" class="view-tab${t.key === view ? ' active' : ''}"${t.key === view ? ' aria-current="page"' : ''}>${t.icon}<span>${ftT(t.label)}</span></a>`
@@ -570,51 +570,51 @@ function generateControlsBar(view) {
         <div class="controls-section">
           <div class="controls-label">${ftT("View")}</div>
           <div class="seg" role="tablist" id="evViewSeg">
-            <button type="button" class="seg-btn active" data-view="timeline" role="tab">${ICONS.timeline} Timeline</button>
-            <button type="button" class="seg-btn" data-view="list" role="tab">${ICONS.list} List</button>
-            <button type="button" class="seg-btn" data-view="calendar" role="tab">${ICONS.calendar} Calendar</button>
+            <button type="button" class="seg-btn active" data-view="timeline" role="tab">${ICONS.timeline} ${ftT("Timeline")}</button>
+            <button type="button" class="seg-btn" data-view="list" role="tab">${ICONS.list} ${ftT("List")}</button>
+            <button type="button" class="seg-btn" data-view="calendar" role="tab">${ICONS.calendar} ${ftT("Calendar")}</button>
           </div>
         </div>
         <div class="controls-section" id="evFilters">
-          <label class="chip-check"><input type="checkbox" data-type="birthday" checked><span class="dot dot-birthday"></span>Birthdays</label>
-          <label class="chip-check"><input type="checkbox" data-type="anniversary" checked><span class="dot dot-anniversary"></span>Anniversaries</label>
-          <label class="chip-check"><input type="checkbox" data-type="death" checked><span class="dot dot-death"></span>Remembrance</label>
-          <label class="chip-check"><input type="checkbox" data-type="custom" checked><span class="dot dot-custom"></span>Family events</label>
+          <label class="chip-check"><input type="checkbox" data-type="birthday" checked><span class="dot dot-birthday"></span>${ftT("Birthdays")}</label>
+          <label class="chip-check"><input type="checkbox" data-type="anniversary" checked><span class="dot dot-anniversary"></span>${ftT("Anniversaries")}</label>
+          <label class="chip-check"><input type="checkbox" data-type="death" checked><span class="dot dot-death"></span>${ftT("Remembrance")}</label>
+          <label class="chip-check"><input type="checkbox" data-type="custom" checked><span class="dot dot-custom"></span>${ftT("Family events")}</label>
         </div>
-        ${viewSearchBox('Search people or events...')}
+        ${viewSearchBox(ftT("Search people or events..."))}
       </div>`;
   }
   if (view === 'map') {
     return `
       <div class="controls-bar">
         <div class="controls-section">
-          <div class="controls-label">Show</div>
+          <div class="controls-label">${ftT("Show")}</div>
           <div class="seg" id="mapModeSeg">
-            <button type="button" class="seg-btn active" data-mode="current">${ICONS.pin} Living now</button>
-            <button type="button" class="seg-btn" data-mode="birth">${ICONS.sprout} Birthplaces</button>
-            <button type="button" class="seg-btn" data-mode="all">${ICONS.globe} Everything</button>
+            <button type="button" class="seg-btn active" data-mode="current">${ICONS.pin} ${ftT("Living now")}</button>
+            <button type="button" class="seg-btn" data-mode="birth">${ICONS.sprout} ${ftT("Birthplaces")}</button>
+            <button type="button" class="seg-btn" data-mode="all">${ICONS.globe} ${ftT("Everything")}</button>
           </div>
         </div>
         <div class="controls-section"><span class="controls-label" id="mapStatusText"></span></div>
-        ${viewSearchBox('Search people or places...')}
+        ${viewSearchBox(ftT("Search people or places..."))}
       </div>`;
   }
   if (view === 'memories') {
     return `
       <div class="controls-bar">
         <div class="controls-section">
-          <div class="controls-label">Show</div>
+          <div class="controls-label">${ftT("Show")}</div>
           <div class="seg" id="memTypeSeg">
-            <button type="button" class="seg-btn active" data-type="all">All</button>
+            <button type="button" class="seg-btn active" data-type="all">${ftT("All")}</button>
             <button type="button" class="seg-btn" data-type="image">${ICONS.image} ${ftT("Photos")}</button>
-            <button type="button" class="seg-btn" data-type="video">${ICONS.video} Videos</button>
-            <button type="button" class="seg-btn" data-type="audio">${ICONS.mic} Voice notes</button>
+            <button type="button" class="seg-btn" data-type="video">${ICONS.video} ${ftT("Videos")}</button>
+            <button type="button" class="seg-btn" data-type="audio">${ICONS.mic} ${ftT("Voice notes")}</button>
           </div>
         </div>
         <div class="controls-section controls-section-search">
-          <select id="memPersonFilter" class="ctrl-select" aria-label="Filter by person"><option value="">Everyone</option></select>
+          <select id="memPersonFilter" class="ctrl-select" aria-label="${ftT("Filter by person")}"><option value="">${ftT("Everyone")}</option></select>
         </div>
-        ${viewSearchBox('Search captions or people...')}
+        ${viewSearchBox(ftT("Search captions or people..."))}
       </div>`;
   }
 
@@ -649,8 +649,8 @@ function generateControlsBar(view) {
 
           <label class="toggle-wrapper">
             <input id="expandSwitch" class="toggle-checkbox" type="checkbox">
-            <span class="toggle-label toggle-label-left">Collapse</span>
-            <span class="toggle-label toggle-label-right">Expand</span>
+            <span class="toggle-label toggle-label-left">${ftT("Collapse")}</span>
+            <span class="toggle-label toggle-label-right">${ftT("Expand")}</span>
             <span class="toggle-container">
               <span class="toggle-button"></span>
             </span>
@@ -669,8 +669,8 @@ function generateControlsBar(view) {
 
         <label class="toggle-wrapper">
           <input id="expandSwitch" class="toggle-checkbox" type="checkbox">
-          <span class="toggle-label toggle-label-left">Collapse</span>
-          <span class="toggle-label toggle-label-right">Expand</span>
+          <span class="toggle-label toggle-label-left">${ftT("Collapse")}</span>
+          <span class="toggle-label toggle-label-right">${ftT("Expand")}</span>
           <span class="toggle-container">
             <span class="toggle-button"></span>
           </span>
@@ -689,7 +689,7 @@ function generateControlsBar(view) {
 function ftEmblemMarkup(size) {
   const e = (typeof window !== 'undefined' && window.FT_SETTINGS && window.FT_SETTINGS.emblem) || null;
   if (!e || e.kind === 'none') return '';
-  if (e.kind === 'upload' && e.url) return `<img class="ft-emblem" src="${e.url}" width="${size}" height="${size}" alt="Family emblem">`;
+  if (e.kind === 'upload' && e.url) return `<img class="ft-emblem" src="${e.url}" width="${size}" height="${size}" alt="${ftT("Family emblem")}">`;
   if (e.kind === 'builtin' && typeof window.ftEmblemSvg === 'function') return window.ftEmblemSvg(e.id, e.color, size);
   return '';
 }
@@ -710,9 +710,9 @@ function generateMemberPanel() {
         <div class="mp-id">
           <div class="mp-avatar" id="mpAvatar"></div>
           <div class="member-panel-actions no-export">
-          <button type="button" class="member-panel-edit" id="mpEditBtn" style="display:none;" title="Edit member details">${ICONS.edit} ${ftT("Edit")}</button>
+          <button type="button" class="member-panel-edit" id="mpEditBtn" style="display:none;" title="${ftT("Edit member details")}">${ICONS.edit} ${ftT("Edit")}</button>
           <div class="export-menu">
-            <button type="button" class="member-panel-export" id="mpExportBtn" title="Save this card as PNG or PDF">${ICONS.copy} ${ftT("Export")}</button>
+            <button type="button" class="member-panel-export" id="mpExportBtn" title="${ftT("Save this card as PNG or PDF")}">${ICONS.copy} ${ftT("Export")}</button>
             <div class="export-menu-list" id="mpExportMenu">
               <button type="button" data-format="png">PNG</button>
               <button type="button" data-format="pdf">PDF</button>
@@ -724,7 +724,7 @@ function generateMemberPanel() {
         <div class="member-panel-title" id="mpName">${ftT("Select a person")}</div>
       </div>
 
-      <nav class="mp-views no-export" id="mpViews" aria-label="See this person in another view"></nav>
+      <nav class="mp-views no-export" id="mpViews" aria-label="${ftT("See this person in another view")}"></nav>
 
       <div class="member-panel-body">
         <div class="member-panel-row">
@@ -748,7 +748,7 @@ function generateMemberPanel() {
           <span class="mp-value" id="mpDeathPlace">—</span>
         </div>
         <div class="member-panel-row">
-          <span class="mp-label">Age & timeline</span>
+          <span class="mp-label">${ftT("Age & timeline")}</span>
           <span class="mp-value" id="mpStatus">—</span>
         </div>
         <div class="member-panel-row section-break">
@@ -793,9 +793,9 @@ function generateMemberPanel() {
         </div>
 
         <div class="mp-actions-row no-export">
-          <button type="button" class="btn btn-ghost btn-sm" id="mpFindRelBtn" title="Find how this person is related to someone else">${ICONS.link} ${ftT("Find relation")}</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="mpCopyLinkBtn" title="Copy a direct link to this person">${ICONS.copy} ${ftT("Copy link")}</button>
-          ${(typeof window !== 'undefined' && window.FT_CAN_EDIT) ? `<a class="btn btn-ghost btn-sm" id="mpHistoryLink" href="/admin/#tidy" title="Every change to this person, with Undo">${ftT("History")}</a>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" id="mpFindRelBtn" title="${ftT("Find how this person is related to someone else")}">${ICONS.link} ${ftT("Find relation")}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="mpCopyLinkBtn" title="${ftT("Copy a direct link to this person")}">${ICONS.copy} ${ftT("Copy link")}</button>
+          ${(typeof window !== 'undefined' && window.FT_CAN_EDIT) ? `<a class="btn btn-ghost btn-sm" id="mpHistoryLink" href="/admin/#tidy" title="${ftT("Every change to this person, with Undo")}">${ftT("History")}</a>` : ''}
         </div>
 
         <div class="member-panel-gallery-row">
@@ -818,7 +818,7 @@ function ensureRelationshipModalExists() {
     <div class="modal-overlay"></div>
     <div class="modal-content" style="max-width: 600px;">
       <div class="modal-header">
-        <h3>Find Relationship</h3>
+        <h3>${ftT("Find Relationship")}</h3>
         <button class="modal-close" onclick="closeRelationshipFinder()" aria-label="${ftT("Close")}">${ICONS.close}</button>
       </div>
       
@@ -828,7 +828,7 @@ function ensureRelationshipModalExists() {
         </p>
         
         <div class="person-selector-wrapper">
-          <label>First Person</label>
+          <label>${ftT("First Person")}</label>
           <input 
             type="text" 
             id="relationPerson1Input" 
@@ -842,11 +842,11 @@ function ensureRelationshipModalExists() {
         
         <div style="text-align: center; margin: 16px 0;">
           <button type="button" class="btn btn-ghost btn-sm" onclick="swapRelationPersons()"
-                  title="Swap the two people">${ICONS.swap} Swap</button>
+                  title="${ftT("Swap the two people")}">${ICONS.swap} ${ftT("Swap")}</button>
         </div>
         
         <div class="person-selector-wrapper">
-          <label>Second Person</label>
+          <label>${ftT("Second Person")}</label>
           <input 
             type="text" 
             id="relationPerson2Input" 
@@ -949,7 +949,7 @@ function closeRelationshipFinder() {
  */
 function setupPersonSearch(fieldPrefix, members) {
   const inputEl = document.getElementById(fieldPrefix + 'Input');
-  const suggestionsEl = document.getElementById(fieldPrefix + 'Suggestions');
+  const suggestionsEl = document.getElementById(fieldPrefix + ftT("Suggestions"));
   const hiddenEl = document.getElementById(fieldPrefix);
   
   if (!inputEl || !suggestionsEl || !hiddenEl) return;
@@ -974,7 +974,7 @@ function setupPersonSearch(fieldPrefix, members) {
     }).slice(0, 10);
 
     if (matches.length === 0) {
-      suggestionsEl.innerHTML = '<div class="person-suggestion-empty">No matches found</div>';
+      suggestionsEl.innerHTML = `<div class="person-suggestion-empty">${ftT("No matches found")}</div>`;
       suggestionsEl.classList.add('show');
       hiddenEl.value = '';
       return;
@@ -996,7 +996,7 @@ function setupPersonSearch(fieldPrefix, members) {
           <div class="person-suggestion-info">
             <div class="person-suggestion-name">${m.name}${nickname}${status}</div>
             <div class="person-suggestion-meta">
-              ${m.birth_date ? `Born ${m.birth_date}` : 'Date unknown'}
+              ${m.birth_date ? `${ftT("Born")} ${m.birth_date}` : ftT("Date unknown")}
             </div>
           </div>
         </div>
@@ -1043,7 +1043,7 @@ function findRelationship() {
   const resultDiv = document.getElementById('relationshipResult');
 
   if (!person1Id || !person2Id) {
-    alert('Please select both people');
+    alert(ftT("Please select both people"));
     return;
   }
 
@@ -1059,7 +1059,7 @@ function findRelationship() {
   // works on every view: tree, timeline, map, memories
   const allMembers = (typeof ftFamily === 'function' ? ftFamily() : null) || window.customTreeView?.familyData || window.d3TreeView?.familyData || [];
 
-  resultDiv.innerHTML = '<div class="search-loading">Calculating relationship...</div>';
+  resultDiv.innerHTML = `<div class="search-loading">${ftT("Calculating relationship...")}</div>`;
 
   setTimeout(() => {
     const calculator = new RelationshipCalculator(allMembers);
@@ -1069,8 +1069,8 @@ function findRelationship() {
       resultDiv.innerHTML = `
         <div class="relationship-no-path">
           <div style="margin-bottom: 12px; color: var(--gold); display: flex; justify-content: center;">${ICONS.search}</div>
-          <div style="font-weight: 600; margin-bottom: 8px;">No Relationship Found</div>
-          <div>These two people may be from different family branches or the connection data is incomplete.</div>
+          <div style="font-weight: 600; margin-bottom: 8px;">${ftT("No Relationship Found")}</div>
+          <div>${ftT("These two people may be from different family branches or the connection data is incomplete.")}</div>
         </div>
       `;
       return;
@@ -1083,7 +1083,7 @@ function findRelationship() {
     if (hi && box) {
       const b = allMembers.find(m => m.id === person2Id), a = allMembers.find(m => m.id === person1Id);
       const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      box.insertAdjacentHTML('beforeend', `<p class="rel-indian"><span class="rel-indian-l">In Hindi</span> <span class="rel-indian-word">${esc(hi.roman)} <span lang="hi">${esc(hi.hindi)}</span></span> <small>· ${esc(hi.english)}</small></p>`);
+      box.insertAdjacentHTML('beforeend', `<p class="rel-indian"><span class="rel-indian-l">${ftT("In Hindi")}</span> <span class="rel-indian-word">${esc(hi.roman)} <span lang="hi">${esc(hi.hindi)}</span></span> <small>· ${esc(hi.english)}</small></p>`);
     }
   }, 300);
 }
@@ -1155,7 +1155,7 @@ function renderEnhancedRelationship(rel) {
     const ancestor = rel.path[middleIndex];
     html += `
       <div class="common-ancestor-box">
-        <strong>Common Ancestor:</strong> ${ancestor.name}
+        <strong>${ftT("Common Ancestor:")}</strong> ${ancestor.name}
         ${ancestor.nickname ? ` (${ancestor.nickname})` : ''}
       </div>
     `;
@@ -1163,7 +1163,7 @@ function renderEnhancedRelationship(rel) {
   
   // Path visualization
   if (rel.path && rel.path.length > 1) {
-    html += `<div style="margin-top: 20px;"><strong style="font-size: 14px; color: var(--text-main);">Connection Path:</strong></div>`;
+    html += `<div style="margin-top: 20px;"><strong style="font-size: 14px; color: var(--text-main);">${ftT("Connection Path:")}</strong></div>`;
     
     for (let i = 0; i < rel.path.length; i++) {
       const person = rel.path[i];
@@ -1217,14 +1217,14 @@ function calculateAgeDifference(date1, date2) {
     
     let older = d1;
     let younger = d2;
-    let olderLabel = 'Person 1';
-    let youngerLabel = 'Person 2';
+    let olderLabel = ftT("Person 1");
+    let youngerLabel = ftT("Person 2");
     
     if (d2 < d1) {
       older = d2;
       younger = d1;
-      olderLabel = 'Person 2';
-      youngerLabel = 'Person 1';
+      olderLabel = ftT("Person 2");
+      youngerLabel = ftT("Person 1");
     }
     
     // Calculate difference
@@ -1249,10 +1249,10 @@ function calculateAgeDifference(date1, date2) {
     if (days > 0) parts.push(`${days} day${days !== 1 ? 's' : ''}`);
     
     if (parts.length === 0) {
-      return 'Born on the same day!';
+      return ftT("Born on the same day!");
     }
     
-    return `<strong>Age Difference:</strong> ${parts.join(', ')} ${youngerLabel === 'Person 1' ? 'younger' : 'older'}`;
+    return `<strong>${ftT("Age Difference:")}</strong> ${parts.join(', ')} ${youngerLabel === 'Person 1' ? 'younger' : 'older'}`;
   } catch (e) {
     console.error('Error calculating age difference:', e);
     return null;

@@ -580,14 +580,14 @@ class CustomTreeView extends FamilyTreeController {
         .attr('font-family', 'Georgia, "Times New Roman", serif')
         .attr('font-size', 16)
         .attr('font-weight', 700)
-        .text('Start Your Family Tree');
+        .text(ftT("Start Your Family Tree"));
 
       emptyG.append('text')
         .attr('x', 0).attr('y', 64)
         .attr('text-anchor', 'middle')
         .attr('fill', colors.accent)
         .attr('font-size', 12)
-        .text('Click to add first person');
+        .text(ftT("Click to add first person"));
 
       return;
     }
@@ -1382,7 +1382,7 @@ class CustomTreeView extends FamilyTreeController {
     const context = this.activePopoverContext;
 
     const p = context.targetPerson;
-    const targetName = p ? (p.name || 'Relative').split(' ')[0] : 'Family';
+    const targetName = p ? (p.name || 'Relative').split(' ')[0] : ftT("Family");
 
     if (aliveChk) aliveChk.checked = true;
 
@@ -1391,15 +1391,15 @@ class CustomTreeView extends FamilyTreeController {
       const isMother = context.presetGender === 'female';
       if (isFather) {
         if (titleEl) titleEl.textContent = `Add Father of ${targetName}`;
-        if (submitBtn) submitBtn.querySelector('span').textContent = 'Add Father';
+        if (submitBtn) submitBtn.querySelector('span').textContent = ftT("Add Father");
         if (maleRad) maleRad.checked = true;
       } else if (isMother) {
         if (titleEl) titleEl.textContent = `Add Mother of ${targetName}`;
-        if (submitBtn) submitBtn.querySelector('span').textContent = 'Add Mother';
+        if (submitBtn) submitBtn.querySelector('span').textContent = ftT("Add Mother");
         if (femRad) femRad.checked = true;
       } else {
         if (titleEl) titleEl.textContent = `Add Parent of ${targetName}`;
-        if (submitBtn) submitBtn.querySelector('span').textContent = 'Add Parent';
+        if (submitBtn) submitBtn.querySelector('span').textContent = ftT("Add Parent");
         if (p && p.fid && !p.mid) {
           if (femRad) femRad.checked = true;
         } else {
@@ -1408,11 +1408,11 @@ class CustomTreeView extends FamilyTreeController {
       }
     } else if (context.type === 'child') {
       if (titleEl) titleEl.textContent = `Add Child of ${targetName}`;
-      if (submitBtn) submitBtn.querySelector('span').textContent = 'Add Child';
+      if (submitBtn) submitBtn.querySelector('span').textContent = ftT("Add Child");
       if (maleRad) maleRad.checked = true;
     } else if (context.type === 'spouse') {
       if (titleEl) titleEl.textContent = `Add Spouse of ${targetName}`;
-      if (submitBtn) submitBtn.querySelector('span').textContent = 'Add Spouse';
+      if (submitBtn) submitBtn.querySelector('span').textContent = ftT("Add Spouse");
       const targetGender = (p?.gender || '').toLowerCase();
       if (targetGender === 'male') {
         if (femRad) femRad.checked = true;
@@ -1421,11 +1421,11 @@ class CustomTreeView extends FamilyTreeController {
       }
     } else if (context.type === 'sibling') {
       if (titleEl) titleEl.textContent = `Add Sibling of ${targetName}`;
-      if (submitBtn) submitBtn.querySelector('span').textContent = 'Add Sibling';
+      if (submitBtn) submitBtn.querySelector('span').textContent = ftT("Add Sibling");
       if (maleRad) maleRad.checked = true;
     } else if (context.type === 'root') {
-      if (titleEl) titleEl.textContent = 'Add First Family Member';
-      if (submitBtn) submitBtn.querySelector('span').textContent = 'Add First Person';
+      if (titleEl) titleEl.textContent = ftT("Add First Family Member");
+      if (submitBtn) submitBtn.querySelector('span').textContent = ftT("Add First Person");
       if (maleRad) maleRad.checked = true;
     }
 
@@ -1460,7 +1460,7 @@ class CustomTreeView extends FamilyTreeController {
     if (submitBtn) {
       submitBtn.disabled = true;
       const span = submitBtn.querySelector('span');
-      if (span) span.textContent = 'Saving...';
+      if (span) span.textContent = ftT("Saving...");
     }
 
     try {
@@ -1598,7 +1598,7 @@ class CustomTreeView extends FamilyTreeController {
       if (submitBtn) {
         submitBtn.disabled = false;
         const span = submitBtn.querySelector('span');
-        if (span) span.textContent = 'Add Relative';
+        if (span) span.textContent = ftT("Add Relative");
       }
     }
   }

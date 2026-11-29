@@ -5,6 +5,8 @@
  */
 define('FT_APP', 1);
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../includes/i18n.php';
+$locale = ft_locale();
 
 if (!empty($_SESSION['admin_logged_in'])) {
     header('Location: index.php');
@@ -77,7 +79,7 @@ $authLede = 'Pick up where you left off: new photos, birthdays this week, and th
 $eye = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg>';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $locale ?>">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -97,29 +99,29 @@ $eye = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fi
   <main class="auth-main">
     <div class="auth-top">
       <a href="/" class="auth-brand"><svg width="26" height="26" viewBox="3 3 22 23.5" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25V15.5M14 21l-5.2-5.2M14 18.5l5.2-5.2M14 15.5V9.6M9.5 25h9"/><circle cx="7.2" cy="14.2" r="2.4"/><circle cx="20.8" cy="11.7" r="2.4"/><circle cx="14" cy="7" r="2.4"/></g></svg>FamilyTree</a>
-      <span class="auth-top-link">Remembered it? <a href="index.php">Log in</a></span>
+      <span class="auth-top-link"><?= ft_e('Remembered it?') ?> <a href="index.php"><?= ft_e('Log in') ?></a></span>
     </div>
 
 <?php if ($success): ?>
     <div class="auth-box done" role="status">
       <div class="done-ico"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></svg></div>
-      <h1>Password updated</h1>
-      <p>Your password has been changed.<br>You can now log in with your new password.</p>
-      <a href="index.php" class="btn-main">Go to log in</a>
+      <h1><?= ft_e('Password updated') ?></h1>
+      <p><?= ft_e('Your password has been changed.') ?><br><?= ft_e('You can now log in with your new password.') ?></p>
+      <a href="index.php" class="btn-main"><?= ft_e('Go to log in') ?></a>
     </div>
 
 <?php elseif (!$user): ?>
     <div class="auth-box">
-      <h1>Link expired</h1>
-      <p class="auth-sub">This reset link can't be used any more.</p>
+      <h1><?= ft_e('Link expired') ?></h1>
+      <p class="auth-sub"><?= ft_e('This reset link can\'t be used any more.') ?></p>
       <div class="alert" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></g></svg><span><?= htmlspecialchars($error) ?></span></div>
-      <a href="forgot-password.php" class="btn-main">Request a new reset link</a>
-      <p class="alt"><a href="index.php">Back to log in</a></p>
+      <a href="forgot-password.php" class="btn-main"><?= ft_e('Request a new reset link') ?></a>
+      <p class="alt"><a href="index.php"><?= ft_e('Back to log in') ?></a></p>
     </div>
 
 <?php else: ?>
     <div class="auth-box">
-      <h1>Set a new password</h1>
+      <h1><?= ft_e('Set a new password') ?></h1>
       <p class="auth-sub">Hi <?= htmlspecialchars($user['display_name']) ?>, choose a new password below.</p>
 
       <?php if ($error): ?>
@@ -130,23 +132,23 @@ $eye = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fi
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
         <input type="hidden" name="token"      value="<?= htmlspecialchars($token) ?>">
         <div class="f">
-          <label for="f_pw">New password</label>
+          <label for="f_pw"><?= ft_e('New password') ?></label>
           <div class="pw">
-            <input type="password" id="f_pw" name="password" class="in" placeholder="At least 8 characters" required autofocus autocomplete="new-password" aria-describedby="pwHint">
-            <button type="button" class="pw-btn" data-pw="f_pw" aria-label="Show password" aria-pressed="false"><?= $eye ?></button>
+            <input type="password" id="f_pw" name="password" class="in" placeholder="<?= ft_e('At least 8 characters') ?>" required autofocus autocomplete="new-password" aria-describedby="pwHint">
+            <button type="button" class="pw-btn" data-pw="f_pw" aria-label="<?= ft_e('Show password') ?>" aria-pressed="false"><?= $eye ?></button>
           </div>
-          <p class="hint" id="pwHint">Minimum 8 characters.</p>
+          <p class="hint" id="pwHint"><?= ft_e('Minimum 8 characters.') ?></p>
         </div>
         <div class="f">
-          <label for="f_pw2">Confirm new password</label>
+          <label for="f_pw2"><?= ft_e('Confirm new password') ?></label>
           <div class="pw">
-            <input type="password" id="f_pw2" name="password2" class="in" placeholder="Repeat password" required autocomplete="new-password">
-            <button type="button" class="pw-btn" data-pw="f_pw2" aria-label="Show password" aria-pressed="false"><?= $eye ?></button>
+            <input type="password" id="f_pw2" name="password2" class="in" placeholder="<?= ft_e('Repeat password') ?>" required autocomplete="new-password">
+            <button type="button" class="pw-btn" data-pw="f_pw2" aria-label="<?= ft_e('Show password') ?>" aria-pressed="false"><?= $eye ?></button>
           </div>
         </div>
-        <button type="submit" class="btn-main">Save new password</button>
+        <button type="submit" class="btn-main"><?= ft_e('Save new password') ?></button>
       </form>
-      <p class="alt"><a href="index.php">Cancel</a></p>
+      <p class="alt"><a href="index.php"><?= ft_e('Cancel') ?></a></p>
     </div>
 <?php endif; ?>
   </main>

@@ -43,5 +43,15 @@ function ft_language_url(): string {
 function ft_i18n_script(): string {
     $messages = json_encode((object)ft_messages(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
     $languageUrl = json_encode(ft_language_url(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-    return "<script>(() => { const messages = $messages; window.ftT = (message) => Object.hasOwn(messages, message) ? messages[message] : message; window.ftLanguageUrl = $languageUrl; })();</script>";
+    return <<<HTML
+<script>
+(() => {
+    const messages = $messages;
+    const valueLabels = { male: 'Male', female: 'Female', other: 'Other', owner: 'Owner', editor: 'Editor', viewer: 'Viewer' };
+    window.ftT = (message) => Object.hasOwn(messages, message) ? messages[message] : message;
+    window.ftValueLabel = (value) => value ? window.ftT(Object.hasOwn(valueLabels, value) ? valueLabels[value] : 'Other') : '';
+    window.ftLanguageUrl = $languageUrl;
+})();
+</script>
+HTML;
 }

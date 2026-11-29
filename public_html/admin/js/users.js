@@ -22,6 +22,7 @@ function applyUserFilters() {
             u.email || '',
             u.display_name || '',
             u.role || '',
+            ftValueLabel(u.role),
             memberLabel || ''
         ].join(' ').toLowerCase();
         return haystack.includes(text);
@@ -77,7 +78,7 @@ function renderUsersTable() {
             <td>${u.id}</td>
             <td>${u.display_name || ''}</td>
             <td>${u.email || ''}</td>
-            <td>${u.role || ''}</td>
+            <td>${ftValueLabel(u.role)}</td>
             <td>${memberLabel || ''}</td>
             <td>${u.last_login_at || ''}</td>
         `;
@@ -93,7 +94,7 @@ function fillUserMemberDropdown() {
     const sel = document.getElementById('userMemberId');
     if (!sel) return;
     const prev = sel.value;
-    sel.innerHTML = '<option value="">None</option>';
+    sel.innerHTML = `<option value="">${ftT("None")}</option>`;
     members.forEach(m => {
         const label = buildMemberLabel(m.name, m.nickname, m.id);
         const opt = document.createElement('option');
@@ -174,7 +175,7 @@ async function editUser(id) {
         fillUserForm(u);
     } catch (err) {
         console.error('Edit user error', err);
-        alert('Failed to load user');
+        alert(ftT("Failed to load user"));
     }
 }
 

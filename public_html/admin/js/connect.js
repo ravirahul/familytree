@@ -13,9 +13,9 @@ async function loadKeys() {
     box.innerHTML = d.keys.length
       ? d.keys.map(k => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border);">
           <div style="flex:1;min-width:0;"><b>${keyEsc(k.label)}</b><div style="color:var(--text-muted);font-size:12px;">made ${keyWhen(k.created_at)} · last used ${keyWhen(k.last_used_at)}</div></div>
-          <button class="btn btn-ghost" type="button" onclick="revokeKey(${k.id})">Revoke</button></div>`).join('')
-      : '<div style="color:var(--text-muted);">No connector links yet.</div>';
-  } catch (e) { box.textContent = 'Could not load keys.'; }
+          <button class="btn btn-ghost" type="button" onclick="revokeKey(${k.id})">${ftT("Revoke")}</button></div>`).join('')
+      : `<div style="color:var(--text-muted);">${ftT("No connector links yet.")}</div>`;
+  } catch (e) { box.textContent = ftT("Could not load keys."); }
 }
 async function makeKey() {
   const label = document.getElementById('keyLabel').value;
@@ -28,10 +28,10 @@ async function makeKey() {
 }
 function copyKey() {
   const el = document.getElementById('newKeyUrl');
-  navigator.clipboard.writeText(el.value).then(() => showToast && showToast('Link copied', 'success')).catch(() => el.select());
+  navigator.clipboard.writeText(el.value).then(() => showToast && showToast(ftT("Link copied"), 'success')).catch(() => el.select());
 }
 async function revokeKey(id) {
-  if (!confirm('Revoke this link? Claude will lose access through it at once.')) return;
+  if (!confirm(ftT("Revoke this link? Claude will lose access through it at once."))) return;
   await csrfFetch('apikeys-api.php?id=' + id, { method: 'DELETE' });
   loadKeys();
 }

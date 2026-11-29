@@ -197,7 +197,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
     <aside class="sidebar" id="sidebar">
 
         <!-- Logo -->
-        <a href="#" class="sb-logo" aria-label="FamilyTree Admin, go to dashboard" onclick="showPage('dashboard');return false;">
+        <a href="#" class="sb-logo" aria-label="<?= ft_e('FamilyTree Admin, go to dashboard') ?>" onclick="showPage('dashboard');return false;">
             <span class="sb-logo-icon"><?= ft_logo(30) ?></span>
             <div>
                 <span class="sb-logo-text">FamilyTree</span>
@@ -207,9 +207,9 @@ document.getElementById('loginForm').addEventListener('submit', function () {
 
         <!-- Direct Live Tree Link -->
         <div style="padding: 10px 14px 4px 14px;">
-            <a href="<?= htmlspecialchars($liveTreeUrl) ?>" target="_blank" class="sb-tree-jump-link" title="Open your live family tree in a new tab">
+            <a href="<?= htmlspecialchars($liveTreeUrl) ?>" target="_blank" class="sb-tree-jump-link" title="<?= ft_e('Open your live family tree in a new tab') ?>">
                 <span class="sb-tree-jump-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15a7 7 0 0 0 7-7c0-2-1.5-3.5-3.5-3.5A6 6 0 0 0 4 8c0 3.87 3.58 7 8 7z"/></svg></span>
-                <span class="sb-tree-jump-text">View Family Tree</span>
+                <span class="sb-tree-jump-text"><?= ft_e('View Family Tree') ?></span>
                 <span class="sb-tree-jump-arrow">↗</span>
             </a>
         </div>
@@ -359,10 +359,10 @@ document.getElementById('loginForm').addEventListener('submit', function () {
             </button>
             <span class="top-bar-title" id="topBarTitle"><?= ft_e('Dashboard') ?></span>
             <div class="top-bar-actions">
-                <a href="<?= htmlspecialchars($liveTreeUrl) ?>" target="_blank" class="btn-topbar-tree" title="Open your live family tree in a new tab">
+                <a href="<?= htmlspecialchars($liveTreeUrl) ?>" target="_blank" class="btn-topbar-tree" title="<?= ft_e('Open your live family tree in a new tab') ?>">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:5px;"><path d="M12 22v-7"/><path d="M12 15a7 7 0 0 0 7-7c0-2-1.5-3.5-3.5-3.5A6 6 0 0 0 4 8c0 3.87 3.58 7 8 7z"/></svg><span><?= ft_e('View Live Tree') ?></span> ↗
                 </a>
-                <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Toggle theme">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="<?= ft_e('Toggle theme') ?>">
                     <svg id="themeIcon" viewBox="0 0 24 24" width="16" height="16"></svg>
                 </button>
             </div>
@@ -376,7 +376,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                 <div class="wb-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15a7 7 0 0 0 7-7c0-2-1.5-3.5-3.5-3.5A6 6 0 0 0 4 8c0 3.87 3.58 7 8 7z"/></svg></div>
                 <div style="flex:1;">
                     <h2>Welcome, <?= htmlspecialchars($displayName) ?>! Your family tree is ready.</h2>
-                    <p>Get started by adding your first family member below.</p>
+                    <p><?= ft_e('Get started by adding your first family member below.') ?></p>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
                         <button class="btn btn-primary"
                                 onclick="document.getElementById('welcomeBanner').style.display='none'; showPage('members'); setTimeout(()=>document.getElementById('newMemberBtn')?.click(),200);">
@@ -407,7 +407,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                             </div>
                         </div>
                         <div class="stat-value" id="statMembers"><span class="sk" aria-hidden="true"></span></div>
-                        <div class="stat-label">Total Members</div>
+                        <div class="stat-label"><?= ft_e('Total Members') ?></div>
                         <div class="stat-sublabel" id="statMembersLimit"></div>
                     </div>
                     <div class="stat-card">
@@ -417,7 +417,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                             </div>
                         </div>
                         <div class="stat-value" id="statUsers"><span class="sk" aria-hidden="true"></span></div>
-                        <div class="stat-label">Registered Users</div>
+                        <div class="stat-label"><?= ft_e('Registered Users') ?></div>
                         <div class="stat-sublabel" id="statUsersLimit"></div>
                     </div>
                     <div class="stat-card">
@@ -436,8 +436,8 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                             </div>
                         </div>
                         <div class="stat-value" id="statEvents"><span class="sk" aria-hidden="true"></span></div>
-                        <div class="stat-label">Upcoming Events</div>
-                        <div class="stat-sublabel">next 30 days</div>
+                        <div class="stat-label"><?= ft_e('Upcoming Events') ?></div>
+                        <div class="stat-sublabel"><?= ft_e('next 30 days') ?></div>
                     </div>
                 </div>
 
@@ -457,7 +457,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                     <!-- Upcoming Events + Usage -->
                     <div style="display:flex;flex-direction:column;gap:20px;">
                         <div class="card">
-                            <div class="card-header"><h3>Upcoming Events</h3></div>
+                            <div class="card-header"><h3><?= ft_e('Upcoming Events') ?></h3></div>
                             <div class="card-body">
                                 <div id="dashEvents" data-sk="rows" data-n="3"></div>
                             </div>
@@ -465,7 +465,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
 
                         <div class="card">
                             <div class="card-header">
-                                <h3>Usage</h3>
+                                <h3><?= ft_e('Usage') ?></h3>
                             </div>
                             <div class="card-body">
                                 <div id="dashUsage" data-sk="lines" data-n="2"></div>
@@ -514,12 +514,12 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                                 <input type="text" id="activitySearch" placeholder="<?= ft_e('Filter by action...') ?>" oninput="filterActivity()">
                             </div>
                             <select class="form-control" id="activityFilter" style="width:150px;" onchange="filterActivity()">
-                                <option value="">All types</option>
-                                <option value="member_add">Member added</option>
-                                <option value="member_update">Member updated</option>
-                                <option value="member_delete">Member deleted</option>
-                                <option value="user_add">User added</option>
-                                <option value="media_upload">Media upload</option>
+                                <option value=""><?= ft_e('All types') ?></option>
+                                <option value="member_add"><?= ft_e('Member added') ?></option>
+                                <option value="member_update"><?= ft_e('Member updated') ?></option>
+                                <option value="member_delete"><?= ft_e('Member deleted') ?></option>
+                                <option value="user_add"><?= ft_e('User added') ?></option>
+                                <option value="media_upload"><?= ft_e('Media upload') ?></option>
                             </select>
                         </div>
                     </div>

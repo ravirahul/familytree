@@ -1,6 +1,7 @@
+<?php require_once __DIR__ . '/../includes/i18n.php'; ?>
 <?php if (!empty($_SESSION['admin_logged_in'])): ?>
 <div class="page-title-bar">
-    <h2>Photos &amp; Media</h2>
+    <h2><?= ft_e('Photos & Media') ?></h2>
 </div>
 <div id="tabPhotosContent">
     <div class="grid">
@@ -9,25 +10,25 @@
             <div class="table-toolbar">
                 <div class="table-toolbar-left">
                     <div>
-                        <strong>Photos</strong>
+                        <strong><?= ft_e('Photos') ?></strong>
                         <span id="mediaCountBadge" class="badge">0</span>
                     </div>
-                    <span id="mediaSubtitle">All uploaded photos, videos and voice notes</span>
+                    <span id="mediaSubtitle"><?= ft_e('All uploaded photos, videos and voice notes') ?></span>
                 </div>
                 <div class="table-toolbar-right">
                     <input
                         id="mediaSearch"
                         type="text"
                         class="input-chip"
-                        placeholder="Search title, description, people, uploader"
+                        placeholder="<?= ft_e('Search title, description, people, uploader') ?>"
                     >
                     <!-- Optional future filters: uploader / member -->
                     <!--
                     <select id="mediaFilterUploader" class="input-chip">
-                        <option value="">All uploaders</option>
+                        <option value=""><?= ft_e('All uploaders') ?></option>
                     </select>
                     <select id="mediaFilterMember" class="input-chip">
-                        <option value="">All tagged members</option>
+                        <option value=""><?= ft_e('All tagged members') ?></option>
                     </select>
                     -->
                     <button
@@ -35,7 +36,7 @@
                         class="btn btn-primary"
                         onclick="openMediaUploader()"
                     >
-                        Upload photo
+                        <?= ft_e('Upload photo') ?>
                     </button>
                 </div>
             </div>
@@ -49,7 +50,7 @@
         <section class="form-wrap" id="mediaEditor" style="display:none;">
             <div class="form-header">
                 <div class="form-header-text">
-                    <h3 id="mediaFormTitle">Photo details</h3>
+                    <h3 id="mediaFormTitle"><?= ft_e('Photo details') ?></h3>
                     <small id="mediaFormSubtitle"></small>
                 </div>
                 <div style="margin-left:auto;display:flex;gap:6px;">
@@ -59,7 +60,7 @@
                         id="mediaEditBtn"
                         onclick="enterMediaEditMode()"
                     >
-                        Edit
+                        <?= ft_e('Edit') ?>
                     </button>
                     <button
                         type="button"
@@ -67,13 +68,13 @@
                         id="mediaDeleteBtn"
                         onclick="deleteMediaConfirmed()"
                     >
-                        Delete
+                        <?= ft_e('Delete') ?>
                     </button>
                 </div>
             </div>
 
             <p class="form-note">
-                Click a photo from the grid to see its details. Use Edit to change title, description or tagged members.
+                <?= ft_e('Click a photo from the grid to see its details. Use Edit to change title, description or tagged members.') ?>
             </p>
 
             <form id="mediaForm" onsubmit="saveMedia(event)">
@@ -81,7 +82,7 @@
 
                 <!-- PREVIEW -->
                 <div class="form-section">
-                    <div class="section-title">Preview</div>
+                    <div class="section-title"><?= ft_e('Preview') ?></div>
                     <div class="form-row">
                         <div class="form-group full">
                             <img
@@ -98,27 +99,27 @@
 
                 <!-- DETAILS (VIEW + EDIT) -->
                 <div class="form-section">
-                    <div class="section-title">Details</div>
+                    <div class="section-title"><?= ft_e('Details') ?></div>
                     <div class="form-row">
                         <!-- View mode title -->
                         <div class="form-group full" id="mediaTitleViewWrapper">
-                            <label>Title</label>
+                            <label><?= ft_e('Title') ?></label>
                             <div id="mediaTitleView" style="font-size:13px;"></div>
                         </div>
                         <!-- Edit mode title -->
                         <div class="form-group full" id="mediaTitleEditWrapper" style="display:none;">
-                            <label for="mediaTitle">Title</label>
+                            <label for="mediaTitle"><?= ft_e('Title') ?></label>
                             <input id="mediaTitle" type="text">
                         </div>
 
                         <!-- View mode description -->
                         <div class="form-group full" id="mediaDescriptionViewWrapper">
-                            <label>Description</label>
+                            <label><?= ft_e('Description') ?></label>
                             <div id="mediaDescriptionView" style="font-size:12px;white-space:pre-wrap;"></div>
                         </div>
                         <!-- Edit mode description -->
                         <div class="form-group full" id="mediaDescriptionEditWrapper" style="display:none;">
-                            <label for="mediaDescription">Description</label>
+                            <label for="mediaDescription"><?= ft_e('Description') ?></label>
                             <textarea id="mediaDescription" rows="3"></textarea>
                         </div>
                     </div>
@@ -126,7 +127,7 @@
 
                 <!-- UPLOADER INFO -->
                 <div class="form-section">
-                    <div class="section-title">Uploaded info</div>
+                    <div class="section-title"><?= ft_e('Uploaded info') ?></div>
                     <div class="form-row">
                         <div class="form-group full">
                             <div id="mediaUploaderInfo" style="display:flex;align-items:center;gap:8px;font-size:12px;">
@@ -138,7 +139,7 @@
 
                 <!-- TAGS (VIEW + EDIT) -->
                 <div class="form-section">
-                    <div class="section-title">Tagged members</div>
+                    <div class="section-title"><?= ft_e('Tagged members') ?></div>
                     <div class="form-row">
                         <!-- View mode pills -->
                         <div class="form-group full" id="mediaTagsViewWrapper">
@@ -149,11 +150,11 @@
 
                         <!-- Edit mode pills + search -->
                         <div class="form-group full" id="mediaTagsEditWrapper" style="display:none;">
-                            <label for="mediaTagSearch">Search &amp; add members</label>
+                            <label for="mediaTagSearch"><?= ft_e('Search & add members') ?></label>
                             <input
                                 id="mediaTagSearch"
                                 type="text"
-                                placeholder="Type to search members by name or ID"
+                                placeholder="<?= ft_e('Type to search members by name or ID') ?>"
                             >
                             <div id="mediaTagResults" style="margin-top:6px;font-size:12px;"></div>
                             <div
@@ -166,8 +167,8 @@
 
                 <!-- EDIT ACTIONS (only visible in edit mode) -->
                 <div id="mediaEditActions" style="display:none;gap:8px;margin-top:16px;justify-content:flex-start;">
-                    <button class="btn btn-primary" type="submit">Save changes</button>
-                    <button class="btn btn-ghost" type="button" onclick="exitMediaEditMode(true)">Cancel</button>
+                    <button class="btn btn-primary" type="submit"><?= ft_e('Save changes') ?></button>
+                    <button class="btn btn-ghost" type="button" onclick="exitMediaEditMode(true)"><?= ft_e('Cancel') ?></button>
                 </div>
             </form>
         </section>

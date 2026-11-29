@@ -100,13 +100,13 @@
       root.innerHTML = `
         <div class="rel" id="relRoot">
           <div class="rel-bar">
-            <a class="rel-back" id="relBack" href="${this.base()}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l-5 5 5 5"/></svg>Full tree</a>
-            <div class="rel-title"><h2>How are we related?</h2><span>${esc(window.FT_TREE_NAME || '')} · pick or tap any two people</span></div>
+            <a class="rel-back" id="relBack" href="${this.base()}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l-5 5 5 5"/></svg>${ftT("Full tree")}</a>
+            <div class="rel-title"><h2>${ftT("How are we related?")}</h2><span>${esc(window.FT_TREE_NAME || '')} · pick or tap any two people</span></div>
             <div class="rel-picks">
               <button type="button" class="rel-chip" data-slot="1" aria-haspopup="dialog"></button>
-              <button type="button" class="rel-btn rel-btn-g" id="relSwap" aria-label="Swap the two people"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><span>Swap</span></button>
+              <button type="button" class="rel-btn rel-btn-g" id="relSwap" aria-label="${ftT("Swap the two people")}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><span>${ftT("Swap")}</span></button>
               <button type="button" class="rel-chip" data-slot="2" aria-haspopup="dialog"></button>
-              <button type="button" class="rel-btn rel-btn-s" id="relClear">Clear</button>
+              <button type="button" class="rel-btn rel-btn-s" id="relClear">${ftT("Clear")}</button>
             </div>
           </div>
           <div class="rel-main">
@@ -115,13 +115,13 @@
           </div>
         </div>
         <dialog class="rel-picker" id="relPicker" aria-labelledby="relPickTitle">
-          <div class="rel-pick-head"><h2 id="relPickTitle">Choose a person</h2>
-            <button type="button" class="rel-btn rel-btn-g rel-pick-x" id="relPickClose" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-          <label class="rel-sr" for="relPickInput">Search by name</label>
-          <input id="relPickInput" class="rel-pick-input" type="search" placeholder="Type a name…" autocomplete="off" spellcheck="false"
+          <div class="rel-pick-head"><h2 id="relPickTitle">${ftT("Choose a person")}</h2>
+            <button type="button" class="rel-btn rel-btn-g rel-pick-x" id="relPickClose" aria-label="${ftT("Close")}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+          <label class="rel-sr" for="relPickInput">${ftT("Search by name")}</label>
+          <input id="relPickInput" class="rel-pick-input" type="search" placeholder="${ftT("Type a name…")}" autocomplete="off" spellcheck="false"
             role="combobox" aria-expanded="true" aria-controls="relPickList" aria-autocomplete="list">
           <p class="rel-pick-hint" id="relPickHint"></p>
-          <ul class="rel-pick-list" id="relPickList" role="listbox" aria-label="People"></ul>
+          <ul class="rel-pick-list" id="relPickList" role="listbox" aria-label="${ftT("People")}"></ul>
         </dialog>`;
       this.el = document.getElementById('relRoot');
       this.el.querySelectorAll('.rel-chip').forEach(c => c.addEventListener('click', () => this.openPicker(Number(c.dataset.slot))));
@@ -139,7 +139,7 @@
         if (act === 'pick1') this.openPicker(1);
         else if (act === 'pick2') this.openPicker(2);
         else if (act === 'share') this.share();
-        else if (act === 'copy') this.copy(this.link(), 'Link copied');
+        else if (act === 'copy') this.copy(this.link(), ftT("Link copied"));
       });
       this.wirePicker();
     }
@@ -156,7 +156,7 @@
         c.classList.toggle('is-empty', !m);
         c.classList.toggle('is-next', waiting && !(c.dataset.slot === '2' && !this.a));
         c.setAttribute('aria-label', (m ? `Person ${c.dataset.slot}: ${m.name}. Change` : `Choose person ${c.dataset.slot}`));
-        c.innerHTML = `<b aria-hidden="true">${c.dataset.slot}</b>${m ? this.avatar(m, 'rel-chip-av') : ''}<span class="rel-chip-name">${m ? esc(m.name) : 'Choose a person'}</span>`;
+        c.innerHTML = `<b aria-hidden="true">${c.dataset.slot}</b>${m ? this.avatar(m, 'rel-chip-av') : ''}<span class="rel-chip-name">${m ? esc(m.name) : ftT("Choose a person")}</span>`;
       });
       document.getElementById('relSwap').disabled = !(this.a && this.b);
       document.getElementById('relClear').disabled = !(this.a || this.b);
@@ -259,28 +259,28 @@
     sentenceRaw(rel, a, b) {
       const A = shortName(a), B = shortName(b), Bf = fullName(b);
       const sp = (m, to) => this.married(m, to) ? (isF(m) ? 'wife' : 'husband') : 'partner';
-      if (rel.kind === 'self') return { text: 'That’s the same person.', how: '' };
+      if (rel.kind === 'self') return { text: ftT("That’s the same person."), how: '' };
       if (rel.kind === 'none') return { text: `We couldn’t find a recorded connection between ${A} and ${B}.`, how: '' };
       // the calculator's words where they are reliable; its uncle/aunt and niece/nephew greats are not, so those come from the path
       const calc = rel.calc || this.calc.calculateRelationship(a.id, b.id);
       const said = calc && !['distant', 'self', 'aunt-uncle', 'niece-nephew'].includes(calc.type) ? calc.description.toLowerCase() : null;
-      if (rel.kind === 'spouse') return { text: `${Bf} is ${A}’s ${said || sp(b, a)}.`, how: this.married(a, b) ? 'by marriage' : 'as partners' };
+      if (rel.kind === 'spouse') return { text: `${Bf} is ${A}’s ${said || sp(b, a)}.`, how: this.married(a, b) ? ftT("by marriage") : ftT("as partners") };
       if (rel.kind === 'blood') return { text: `${Bf} is ${A}’s ${said || bloodTerm(rel.r.dx, rel.r.dy, b)}.`, how: 'by blood' };
       if (rel.kind === 'marriage') {
         const r = rel.r, s = rel.sa, t = rel.tb;
-        if (said) return { text: `${Bf} is ${A}’s ${said}.`, how: 'by marriage' };
+        if (said) return { text: `${Bf} is ${A}’s ${said}.`, how: ftT("by marriage") };
         if (s && !t) {
           const inner = bloodTerm(r.dx, r.dy, b);       // B to A's spouse
-          if (inner === 'son' || inner === 'daughter') return { text: `${Bf} is ${A}’s step${inner}, the ${inner} of ${isF(a) ? 'her' : 'his'} ${sp(s, a)}, ${shortName(s)}.`, how: 'by marriage' };
-          return { text: `${Bf} is the ${inner} of ${A}’s ${sp(s, a)}, ${shortName(s)}.`, how: 'by marriage' };
+          if (inner === 'son' || inner === 'daughter') return { text: `${Bf} is ${A}’s step${inner}, the ${inner} of ${isF(a) ? 'her' : 'his'} ${sp(s, a)}, ${shortName(s)}.`, how: ftT("by marriage") };
+          return { text: `${Bf} is the ${inner} of ${A}’s ${sp(s, a)}, ${shortName(s)}.`, how: ftT("by marriage") };
         }
         if (t && !s) {
           const inner = bloodTerm(r.dx, r.dy, t);       // B's spouse to A
-          if (inner === 'father' || inner === 'mother') return { text: `${Bf} is ${A}’s step${isF(b) ? 'mother' : 'father'}, married to ${A}’s ${inner} ${shortName(t)}.`, how: 'by marriage' };
-          return { text: `${Bf} is the ${sp(b, t)} of ${A}’s ${inner}, ${shortName(t)}.`, how: 'by marriage' };
+          if (inner === 'father' || inner === 'mother') return { text: `${Bf} is ${A}’s step${isF(b) ? 'mother' : 'father'}, married to ${A}’s ${inner} ${shortName(t)}.`, how: ftT("by marriage") };
+          return { text: `${Bf} is the ${sp(b, t)} of ${A}’s ${inner}, ${shortName(t)}.`, how: ftT("by marriage") };
         }
         const inner = bloodTerm(r.dx, r.dy, t);
-        return { text: `${Bf} is the ${sp(b, t)} of the ${inner} of ${A}’s ${sp(s, a)}, ${shortName(s)}.`, how: 'by marriage' };
+        return { text: `${Bf} is the ${sp(b, t)} of the ${inner} of ${A}’s ${sp(s, a)}, ${shortName(s)}.`, how: ftT("by marriage") };
       }
       // a longer chain: say it step by step ("son's wife's mother's father") while that stays readable
       const P = rel.path, words = [];
@@ -289,8 +289,8 @@
         words.push(p.fid === c.id || p.mid === c.id ? (isF(c) ? 'mother' : 'father')
           : c.fid === p.id || c.mid === p.id ? (isF(c) ? 'daughter' : 'son') : sp(c, p));
       }
-      if (words.length <= 5) return { text: `${Bf} is ${A}’s ${words.join('’s ')}.`, how: 'by marriage' };
-      return { text: `${Bf} is a relative of ${A} by marriage, ${words.length} steps apart.`, how: 'by marriage' };
+      if (words.length <= 5) return { text: `${Bf} is ${A}’s ${words.join('’s ')}.`, how: ftT("by marriage") };
+      return { text: `${Bf} is a relative of ${A} by marriage, ${words.length} steps apart.`, how: ftT("by marriage") };
     }
 
     ageGap(a, b) {
@@ -301,7 +301,7 @@
       if (yb < ya || (yb === ya && full(a.birth_date) && full(b.birth_date) && b.birth_date < a.birth_date)) { older = b; younger = a; }
       let years = Math.abs(ya - yb);
       if (full(a.birth_date) && full(b.birth_date) && String(younger.birth_date).slice(5, 10) < String(older.birth_date).slice(5, 10)) years--;
-      if (years <= 0) return { value: 'Same age', label: ya === yb ? 'born the same year' : 'less than a year apart' };
+      if (years <= 0) return { value: ftT("Same age"), label: ya === yb ? ftT("born the same year") : ftT("less than a year apart") };
       return { value: `${years} year${years === 1 ? '' : 's'}`, label: `${fullName(older)} is older` };
     }
 
@@ -310,28 +310,28 @@
       const P = document.getElementById('relPanel');
       const a = this.byId.get(this.a), b = this.byId.get(this.b);
       if (!a) {
-        P.innerHTML = `<div><span class="rel-eyebrow">Step 1 of 2</span><h3 class="rel-sentence">Pick the first person.</h3>
-          <p class="rel-note">Search by name, or open someone’s card on the tree and press Find relation.</p></div>
-          <button type="button" class="rel-btn rel-btn-p" data-act="pick1">Choose person 1</button>`;
+        P.innerHTML = `<div><span class="rel-eyebrow">${ftT("Step 1 of 2")}</span><h3 class="rel-sentence">${ftT("Pick the first person.")}</h3>
+          <p class="rel-note">${ftT("Search by name, or open someone’s card on the tree and press Find relation.")}</p></div>
+          <button type="button" class="rel-btn rel-btn-p" data-act="pick1">${ftT("Choose person 1")}</button>`;
         return;
       }
       if (!b) {
-        P.innerHTML = `<div><span class="rel-eyebrow">Step 2 of 2</span><h3 class="rel-sentence">Now pick someone to compare with ${esc(shortName(a))}.</h3>
-          <p class="rel-note">Tap a relative in the drawing, or search the whole tree.</p></div>
-          <button type="button" class="rel-btn rel-btn-p" data-act="pick2">Choose person 2</button>`;
+        P.innerHTML = `<div><span class="rel-eyebrow">${ftT("Step 2 of 2")}</span><h3 class="rel-sentence">Now pick someone to compare with ${esc(shortName(a))}.</h3>
+          <p class="rel-note">${ftT("Tap a relative in the drawing, or search the whole tree.")}</p></div>
+          <button type="button" class="rel-btn rel-btn-p" data-act="pick2">${ftT("Choose person 2")}</button>`;
         return;
       }
       const rel = this.rel, s = this.sentence(rel, a, b);
       this.answer = s.text;
       if (rel.kind === 'self') {
-        P.innerHTML = `<div><span class="rel-eyebrow">Same person</span><h3 class="rel-sentence">${esc(s.text)}</h3><p class="rel-note">Pick someone else as person 2.</p></div>
-          <button type="button" class="rel-btn rel-btn-p" data-act="pick2">Choose person 2</button>`;
+        P.innerHTML = `<div><span class="rel-eyebrow">${ftT("Same person")}</span><h3 class="rel-sentence">${esc(s.text)}</h3><p class="rel-note">${ftT("Pick someone else as person 2.")}</p></div>
+          <button type="button" class="rel-btn rel-btn-p" data-act="pick2">${ftT("Choose person 2")}</button>`;
         return;
       }
       if (rel.kind === 'none') {
-        P.innerHTML = `<div><span class="rel-eyebrow">No link found</span><h3 class="rel-sentence">${esc(s.text)}</h3>
-          <p class="rel-note">They may be on branches that aren’t joined yet. Open the full tree to look for a missing parent or marriage, or ask the family’s admin to add it.</p></div>
-          <div class="rel-actions"><a class="rel-btn rel-btn-p" href="${this.base()}?focus=${a.id}">Check the tree</a><button type="button" class="rel-btn rel-btn-s" data-act="pick2">Pick someone else</button></div>`;
+        P.innerHTML = `<div><span class="rel-eyebrow">${ftT("No link found")}</span><h3 class="rel-sentence">${esc(s.text)}</h3>
+          <p class="rel-note">${ftT("They may be on branches that aren’t joined yet. Open the full tree to look for a missing parent or marriage, or ask the family’s admin to add it.")}</p></div>
+          <div class="rel-actions"><a class="rel-btn rel-btn-p" href="${this.base()}?focus=${a.id}">${ftT("Check the tree")}</a><button type="button" class="rel-btn rel-btn-s" data-act="pick2">${ftT("Pick someone else")}</button></div>`;
         return;
       }
       const hi = window.ftIndianTerm ? window.ftIndianTerm(a.id, b.id, this.familyData) : null;
@@ -345,17 +345,17 @@
       const age = this.ageGap(a, b);
       P.innerHTML = `
         <div><span class="rel-eyebrow">Result · ${s.how}</span><h3 class="rel-sentence">${esc(s.text)}</h3></div>
-        ${hi ? `<p class="rel-hi"><span class="rel-hi-l">In Hindi</span><span class="rel-hi-word">${esc(hi.roman)} <span lang="hi">${esc(hi.hindi)}</span></span><span class="rel-hi-path">${esc(hi.english)}</span></p>` : ''}
-        <div><h4 class="rel-h4">The path, also drawn on the tree</h4>
+        ${hi ? `<p class="rel-hi"><span class="rel-hi-l">${ftT("In Hindi")}</span><span class="rel-hi-word">${esc(hi.roman)} <span lang="hi">${esc(hi.hindi)}</span></span><span class="rel-hi-path">${esc(hi.english)}</span></p>` : ''}
+        <div><h4 class="rel-h4">${ftT("The path, also drawn on the tree")}</h4>
           <ol class="rel-path">${chips.map((c, i) => `<li><span class="rel-pchip${i === 0 || i === chips.length - 1 ? ' is-end' : ''}">${esc(c)}</span>${i < chips.length - 1 ? '<span aria-hidden="true" class="rel-sep">›</span>' : ''}</li>`).join('')}</ol></div>
         <div class="rel-card">
           <div><div class="rel-num">${chips.length - 1}</div><div class="rel-lbl">step${chips.length === 2 ? '' : 's'} apart</div></div>
-          <div><div class="rel-shared">${shared}</div><div class="rel-lbl">closest shared ancestors</div></div>
+          <div><div class="rel-shared">${shared}</div><div class="rel-lbl">${ftT("closest shared ancestors")}</div></div>
           ${age ? `<div class="rel-age"><div class="rel-shared">${esc(age.value)}</div><div class="rel-lbl">${esc(age.label)}</div></div>` : ''}
         </div>
         <div class="rel-actions">
-          <button type="button" class="rel-btn rel-btn-p" data-act="share"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share this answer</button>
-          <button type="button" class="rel-btn rel-btn-s" data-act="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copy link</button>
+          <button type="button" class="rel-btn rel-btn-p" data-act="share"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>${ftT("Share this answer")}</button>
+          <button type="button" class="rel-btn rel-btn-s" data-act="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>${ftT("Copy link")}</button>
         </div>
         <p class="rel-toast" id="relToast" role="status"></p>`;
     }
@@ -369,15 +369,15 @@
     }
     copy(text, done) {
       const ok = () => this.toast(done);
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, () => window.prompt('Copy this:', text));
-      else window.prompt('Copy this:', text);
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, () => window.prompt(ftT("Copy this:"), text));
+      else window.prompt(ftT("Copy this:"), text);
     }
     share() {
       const text = this.answer + (this.answerHi ? ' ' + this.answerHi + '.' : '');
       const url = this.link();
-      if (navigator.share) { navigator.share({ title: 'How are we related?', text, url }).catch(() => {}); return; }
+      if (navigator.share) { navigator.share({ title: ftT("How are we related?"), text, url }).catch(() => {}); return; }
       window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
-      this.copy(text + ' ' + url, 'Answer copied · opening WhatsApp');
+      this.copy(text + ' ' + url, ftT("Answer copied · opening WhatsApp"));
     }
 
     // ─── the picker ────────────────────────────────────────────────────────
@@ -446,11 +446,11 @@
         }
         hits.sort((p, r) => p[0] - r[0]);   // stable: alphabetical within each score
         rows = hits.slice(0, 50).map(h => h[1]);
-        note = hits.length ? (hits.length > 50 ? `First 50 of ${hits.length.toLocaleString()} matches · keep typing` : `${hits.length} match${hits.length === 1 ? '' : 'es'}`) : 'Nobody by that name. Check the spelling, or try a nickname.';
+        note = hits.length ? (hits.length > 50 ? `First 50 of ${hits.length.toLocaleString()} matches · keep typing` : `${hits.length} match${hits.length === 1 ? '' : 'es'}`) : ftT("Nobody by that name. Check the spelling, or try a nickname.");
       }
       hint.textContent = note;
       list.innerHTML = rows.map(m => {
-        const tag = m.id === this.a ? 'Person 1' : m.id === this.b ? 'Person 2' : '';
+        const tag = m.id === this.a ? ftT("Person 1") : m.id === this.b ? ftT("Person 2") : '';
         return `<li role="option" id="relOpt${m.id}" data-id="${m.id}" aria-selected="false">${this.avatar(m, 'rel-opt-av')}
           <span class="rel-opt-txt"><span class="rel-opt-name">${esc(m.name)}${m.nickname ? ` <i>“${esc(m.nickname)}”</i>` : ''}</span><span class="rel-opt-meta">${esc(lifeYears(m))}</span></span>${tag ? `<span class="rel-opt-tag">${tag}</span>` : ''}</li>`;
       }).join('');
@@ -534,8 +534,8 @@
       const tree = this.buildTree(phone);
       if (!tree) {
         stage.style.width = stage.style.height = '';
-        stage.innerHTML = `<div class="rel-empty"><p>Pick two people to see how they’re related.</p>
-          <button type="button" class="rel-btn rel-btn-p" onclick="relationView.openPicker(1)">Choose person 1</button></div>`;
+        stage.innerHTML = `<div class="rel-empty"><p>${ftT("Pick two people to see how they’re related.")}</p>
+          <button type="button" class="rel-btn rel-btn-p" onclick="relationView.openPicker(1)">${ftT("Choose person 1")}</button></div>`;
         return;
       }
       const nodes = [], segs = [], hot = [];
@@ -636,7 +636,7 @@
             aria-label="${esc(m.name)}${yrs ? ', ' + yrs : ''}${end ? ', person ' + end : ''}"${end ? ' aria-pressed="true"' : ''}>
             ${end ? `<span class="rel-badge" aria-hidden="true">${end}</span>` : ''}${this.avatar(m, 'rel-av')}
             <span class="rel-nm">${esc(m.name)}</span>${yrs ? `<span class="rel-yr">${esc(yrs)}</span>` : ''}</button>`;
-        }).join('') + (tree.apart ? `<span class="rel-gap" style="left:${S.NW}px;top:${S.NH / 2 - 12}px;width:${S.HG * 4}px">no recorded link</span>` : '');
+        }).join('') + (tree.apart ? `<span class="rel-gap" style="left:${S.NW}px;top:${S.NH / 2 - 12}px;width:${S.HG * 4}px">${ftT("no recorded link")}</span>` : '');
 
       // big drawings shrink a little to fit (not on phones, where names would get too small),
       // then the two people are scrolled into view
