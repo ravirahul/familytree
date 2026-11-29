@@ -254,7 +254,7 @@ function setFormHeader(m) {
 
     if (!m || !m.id) {
         avatar.style.display = 'none';
-        titleEl.innerHTML = 'Add <span style="font-weight:600;">Member</span>';
+        titleEl.textContent = ftT("Add Member");
         subEl.textContent = '';
         return;
     }
@@ -396,7 +396,7 @@ async function saveMember(e) {
     const wikiEl = document.getElementById('wiki');
     const wiki = wikiEl ? wikiEl.value.trim() : '';
     if (wiki.length > 750) {
-        alert('Wiki biography must be 750 characters or less.');
+        alert(ftT("Wiki biography must be 750 characters or less."));
         return;
     }
 
@@ -448,7 +448,7 @@ async function saveMember(e) {
         } else {
             editMember(id);
         }
-        alert(id ? 'Member updated successfully!' : 'Member created successfully!');
+        alert(id ? 'Member updated successfully!' : ftT("Member created successfully!"));
     } catch (err) {
         console.error('Save error', err);
         alert('Save failed.');
@@ -458,7 +458,7 @@ async function saveMember(e) {
 async function deleteMember() {
     const id = document.getElementById('memberId')?.value || '';
     if (!id) return;
-    if (!confirm('Delete this member? This cannot be undone.')) return;
+    if (!confirm(ftT("Delete this member? This cannot be undone."))) return;
 
     try {
         const res = await csrfFetch('admin-api.php?id=' + encodeURIComponent(id), {

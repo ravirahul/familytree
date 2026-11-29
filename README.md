@@ -25,6 +25,14 @@ relatives as editors or viewers.
 - A printable poster (A3 to A0, vector PDF), a family book, a timeline or a map, with whole branches left out if you like; a weekly email of the family's coming week.
 - Privacy that defaults to safe: living people's dates and places are hidden from the public unless you say otherwise, per tree and per field.
 
+## Display language
+
+English is the default. Use **Tiếng Việt** on the sign-in page or tree to switch.
+Vietnamese covers sign-in, the tree and profile controls, the admin navigation,
+member and account forms, and the main storage settings. Other screens fall back
+to English. Self-hosted sites can set `FT_DEFAULT_LANG=vi` in the environment or
+in `public_html/.env` to make Vietnamese the default for new visitors.
+
 ## Where the data lives ("data home")
 
 Logins and settings always stay in the app's own database. The family data

@@ -11,6 +11,8 @@ define('FT_EMBEDDABLE', !empty($_GET['embed']));      // /embed/{slug}: config.p
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/privacy.php';
 require_once __DIR__ . '/includes/brand.php';
+require_once __DIR__ . '/includes/i18n.php';
+$locale = ft_locale();
 
 // ── 1. Resolve slug ──────────────────────────────────────────────────────────
 $slug = trim($_GET['slug'] ?? '');
@@ -26,10 +28,10 @@ if ($slug === '') {
 if (!$tenant) {
     http_response_code(404);
 ?><!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="<?= $locale ?>" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <title>Tree Not Found — FamilyTree</title>
+  <title><?= ft_e('Tree Not Found — FamilyTree') ?></title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="/assets/style.css">
@@ -37,9 +39,9 @@ if (!$tenant) {
 <body style="display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;">
   <div>
     <div style="display:flex;justify-content:center;margin-bottom:14px;color:var(--ft-green);"><?= ft_logo(60) ?></div>
-    <h2 style="margin:.5rem 0;">Family Tree Not Found</h2>
-    <p style="opacity:.6;">The tree you're looking for doesn't exist or has been removed.</p>
-    <a href="/" style="display:inline-block;margin-top:16px;color:var(--accent);text-decoration:none;">← Return to FamilyTree</a>
+    <h2 style="margin:.5rem 0;"><?= ft_e('Family Tree Not Found') ?></h2>
+    <p style="opacity:.6;"><?= ft_e('The tree you\'re looking for doesn\'t exist or has been removed.') ?></p>
+    <a href="/" style="display:inline-block;margin-top:16px;color:var(--accent);text-decoration:none;"><?= ft_e('← Return to FamilyTree') ?></a>
   </div>
 </body>
 </html>
@@ -55,7 +57,7 @@ $isMember = !empty($_SESSION['admin_logged_in']) && !empty($_SESSION['tenant_id'
 if ($visibility === 'private' && !$isMember) {
     http_response_code(403);
 ?><!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="<?= $locale ?>" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <title><?= htmlspecialchars($tenant['name'] ?? $tenant['display_name'] ?? 'Family Tree', ENT_QUOTES) ?> — Private</title>
@@ -71,9 +73,9 @@ if ($visibility === 'private' && !$isMember) {
         <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
     </div>
-    <h2 style="margin:.5rem 0;">This Family Tree is Private</h2>
-    <p style="opacity:.6;">Please contact the family administrator for access.</p>
-    <a href="/admin/" style="display:inline-block;margin-top:16px;color:var(--accent);text-decoration:none;">Log in as Admin →</a>
+    <h2 style="margin:.5rem 0;"><?= ft_e('This Family Tree is Private') ?></h2>
+    <p style="opacity:.6;"><?= ft_e('Please contact the family administrator for access.') ?></p>
+    <a href="/admin/" style="display:inline-block;margin-top:16px;color:var(--accent);text-decoration:none;"><?= ft_e('Log in as Admin →') ?></a>
   </div>
 </body>
 </html>
@@ -89,7 +91,7 @@ $treeSlugJs  = htmlspecialchars($tenant['slug'] ?? '', ENT_QUOTES);
 $viewNames = ['events' => 'Events', 'map' => 'World Map', 'memories' => 'Memory Book', 'relation' => 'How are we related?'];
 $view      = $_GET['view'] ?? '';
 if (!isset($viewNames[$view])) $view = 'custom';
-$viewLabel = $view === 'custom' ? 'Family Tree' : $viewNames[$view];
+$viewLabel = ft_e($view === 'custom' ? 'Family Tree' : $viewNames[$view]);
 
 $pageTitle   = $treeName . ' — ' . $viewLabel;
 $ogDesc      = $view === 'custom'
@@ -110,11 +112,12 @@ $canEdit = (!empty($_SESSION['admin_logged_in']) &&
             (!empty($_SESSION['tenant_id']) && $_SESSION['tenant_id'] === $tenant['id']));
 $csrfToken = $_SESSION['csrf_token'] ?? '';
 ?><!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="<?= $locale ?>" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <title><?= $pageTitle ?></title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <?= ft_i18n_script() ?>
   <meta name="description" content="<?= $ogDesc ?>">
   <?php if ($emblemOn): ?>
   <link rel="icon" href="/emblem.php?tree=<?= $treeSlugJs ?>&size=64" type="image/png">

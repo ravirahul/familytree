@@ -2,6 +2,8 @@
 // session_start() intentionally removed - config.php handles it
 // with the correct session name ('family_tree_session') and cookie params
 require_once 'config.php';
+require_once __DIR__ . '/../includes/i18n.php';
+$locale = ft_locale();
 
 // Login using family_users table
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
@@ -100,13 +102,14 @@ if (!empty($adminTenantId)) {
 $liveTreeUrl = $curTenantSlug ? ('/tree/' . urlencode($curTenantSlug)) : '/';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $locale ?>">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<?php if (!empty($_SESSION['admin_logged_in'])): ?><title>Admin · FamilyTree</title><?php endif; ?>
+<?= ft_i18n_script() ?>
+<?php if (!empty($_SESSION['admin_logged_in'])): ?><title><?= ft_e('Admin · FamilyTree') ?></title><?php endif; ?>
 <?php if (empty($_SESSION['admin_logged_in'])): ?>
-<title>Log in · FamilyTree</title>
+<title><?= ft_e('Log in · FamilyTree') ?></title>
 <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('family_tree_theme') === 'dark' ? 'dark' : 'light'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,8 +134,8 @@ $liveTreeUrl = $curTenantSlug ? ('/tree/' . urlencode($curTenantSlug)) : '/';
      LOGIN SCREEN
 ═══════════════════════════════════════════════════════════ -->
 <?php if (!defined('FT_APP')) define('FT_APP', 1);
-      $authHeadline = 'Welcome back to your family.';
-      $authLede = 'Pick up where you left off: new photos, birthdays this week, and the relatives still waiting to be added.';
+      $authHeadline = ft_t('Welcome back to your family.');
+      $authLede = ft_t('Pick up where you left off: new photos, birthdays this week, and the relatives still waiting to be added.');
       $eye = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg>'; ?>
 <div class="auth-shell">
   <?php require __DIR__ . '/../includes/auth-side.php'; ?>
@@ -141,30 +144,31 @@ $liveTreeUrl = $curTenantSlug ? ('/tree/' . urlencode($curTenantSlug)) : '/';
       <a href="/" class="auth-brand"><svg width="26" height="26" viewBox="3 3 22 23.5" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25V15.5M14 21l-5.2-5.2M14 18.5l5.2-5.2M14 15.5V9.6M9.5 25h9"/><circle cx="7.2" cy="14.2" r="2.4"/><circle cx="20.8" cy="11.7" r="2.4"/><circle cx="14" cy="7" r="2.4"/></g></svg>FamilyTree</a>
     </div>
     <div class="auth-box">
-      <h1>Log in</h1>
-      <p class="auth-sub">Use the email your family tree account was made with.</p>
+      <h1><?= ft_e('Log in') ?></h1>
+      <p class="auth-sub"><?= ft_e('Use the email your family tree account was made with.') ?></p>
 
       <?php if (isset($loginError)): ?>
-        <div class="alert" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></g></svg><span><?= htmlspecialchars($loginError === 'Invalid credentials' ? "That email and password don't match. Check them, or reset your password." : $loginError) ?></span></div>
+        <div class="alert" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></g></svg><span><?= ft_e($loginError === 'Invalid credentials' ? "That email and password don't match. Check them, or reset your password." : $loginError) ?></span></div>
       <?php endif; ?>
 
       <form method="post" id="loginForm">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
         <div class="f">
-          <label for="username">Email</label>
+          <label for="username"><?= ft_e('Email') ?></label>
           <input type="email" id="username" name="username" class="in" value="<?= htmlspecialchars($_POST['username'] ?? '') ?>"
                  placeholder="you@example.com" autocomplete="email" inputmode="email" required autofocus>
         </div>
         <div class="f">
-          <div class="f-head"><label for="password">Password</label><a href="forgot-password.php">Forgot password?</a></div>
+          <div class="f-head"><label for="password"><?= ft_e('Password') ?></label><a href="forgot-password.php"><?= ft_e('Forgot password?') ?></a></div>
           <div class="pw">
             <input type="password" id="password" name="password" class="in" autocomplete="current-password" required>
-            <button type="button" class="pw-btn" data-pw="password" aria-label="Show password" aria-pressed="false"><?= $eye ?></button>
+            <button type="button" class="pw-btn" data-pw="password" aria-label="<?= ft_e('Show password') ?>" aria-pressed="false"><?= $eye ?></button>
           </div>
         </div>
         <input type="hidden" name="login" value="1">
-        <button type="submit" class="btn-main">Log in</button>
+        <button type="submit" class="btn-main"><?= ft_e('Log in') ?></button>
       </form>
+      <p class="auth-sub"><a href="<?= htmlspecialchars(ft_language_url(), ENT_QUOTES) ?>" lang="<?= $locale === 'vi' ? 'en' : 'vi' ?>"><?= $locale === 'vi' ? 'English' : 'Tiếng Việt' ?></a></p>
 
     </div>
   </main>
@@ -175,11 +179,11 @@ document.querySelectorAll('.pw-btn').forEach(function (b) {
     var i = document.getElementById(b.dataset.pw), show = i.type === 'password';
     i.type = show ? 'text' : 'password';
     b.setAttribute('aria-pressed', show ? 'true' : 'false');
-    b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    b.setAttribute('aria-label', ftT(show ? 'Hide password' : 'Show password'));
   });
 });
 document.getElementById('loginForm').addEventListener('submit', function () {
-  var btn = this.querySelector('.btn-main'); setTimeout(function () { btn.disabled = true; btn.textContent = 'Logging in…'; }, 0);
+  var btn = this.querySelector('.btn-main'); setTimeout(function () { btn.disabled = true; btn.textContent = ftT('Logging in…'); }, 0);
 });
 </script>
 
@@ -197,7 +201,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
             <span class="sb-logo-icon"><?= ft_logo(30) ?></span>
             <div>
                 <span class="sb-logo-text">FamilyTree</span>
-                <span class="sb-logo-sub">Admin</span>
+                <span class="sb-logo-sub"><?= ft_e('Admin') ?></span>
             </div>
         </a>
 
@@ -213,7 +217,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
         <!-- Navigation -->
         <nav class="sb-nav">
 
-            <span class="sb-section-label">Overview</span>
+            <span class="sb-section-label"><?= ft_e('Overview') ?></span>
 
             <button class="sb-item active" id="navDashboard" onclick="showPage('dashboard')">
                 <span class="sb-icon">
@@ -222,10 +226,10 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
                     </svg>
                 </span>
-                Dashboard
+                <?= ft_e('Dashboard') ?>
             </button>
 
-            <span class="sb-section-label">Manage</span>
+            <span class="sb-section-label"><?= ft_e('Manage') ?></span>
 
             <button class="sb-item" id="navMembers" onclick="showPage('members')">
                 <span class="sb-icon">
@@ -235,7 +239,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                     </svg>
                 </span>
-                Members
+                <?= ft_e('Members') ?>
             </button>
 
             <button class="sb-item" id="navUsers" onclick="showPage('users')">
@@ -245,7 +249,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <circle cx="12" cy="7" r="4"/>
                     </svg>
                 </span>
-                Users
+                <?= ft_e('Users') ?>
             </button>
 
             <button class="sb-item" id="navPhotos" onclick="showPage('photos')">
@@ -256,7 +260,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <path d="M21 15l-5-5L5 21"/>
                     </svg>
                 </span>
-                Photos
+                <?= ft_e('Photos') ?>
             </button>
 
             <button class="sb-item" id="navTidy" onclick="showPage('tidy')">
@@ -265,10 +269,10 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/>
                     </svg>
                 </span>
-                Tidy up
+                <?= ft_e('Tidy up') ?>
             </button>
 
-            <span class="sb-section-label">Settings</span>
+            <span class="sb-section-label"><?= ft_e('Settings') ?></span>
 
             <button class="sb-item" id="navSettings" onclick="showPage('settings')">
                 <span class="sb-icon">
@@ -277,10 +281,10 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M2 12h2M20 12h2M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41"/>
                     </svg>
                 </span>
-                Tree Settings
+                <?= ft_e('Tree Settings') ?>
             </button>
 
-            <span class="sb-section-label">Account</span>
+            <span class="sb-section-label"><?= ft_e('Account') ?></span>
 
             <button class="sb-item" id="navActivity" onclick="showPage('activity')">
                 <span class="sb-icon">
@@ -288,7 +292,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
                     </svg>
                 </span>
-                Activity Log
+                <?= ft_e('Activity Log') ?>
             </button>
 
             <button class="sb-item" id="navAccount" onclick="showPage('account')">
@@ -298,13 +302,13 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                         <circle cx="12" cy="7" r="4"/>
                     </svg>
                 </span>
-                Profile
+                <?= ft_e('Profile') ?>
             </button>
             <a class="sb-item" href="/guide" target="_blank" rel="noopener" style="text-decoration:none">
                 <span class="sb-icon">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
                 </span>
-                Guide
+                <?= ft_e('Guide') ?>
             </a>
 
         </nav>
@@ -330,13 +334,13 @@ document.getElementById('loginForm').addEventListener('submit', function () {
             </div>
             <!-- Action buttons always visible — no popup needed -->
             <div class="sb-bottom-actions">
-                <button class="sb-action-btn" onclick="showPage('account')" title="My Profile">
+                <button class="sb-action-btn" onclick="showPage('account')" title="<?= ft_e('My Profile') ?>">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-                    Profile
+                    <?= ft_e('Profile') ?>
                 </button>
-                <a class="sb-action-btn sb-logout" href="?logout=1" title="Log Out">
+                <a class="sb-action-btn sb-logout" href="?logout=1" title="<?= ft_e('Log Out') ?>">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                    Log Out
+                    <?= ft_e('Log Out') ?>
                 </a>
             </div>
         </div>
@@ -353,10 +357,10 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                     <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
                 </svg>
             </button>
-            <span class="top-bar-title" id="topBarTitle">Dashboard</span>
+            <span class="top-bar-title" id="topBarTitle"><?= ft_e('Dashboard') ?></span>
             <div class="top-bar-actions">
                 <a href="<?= htmlspecialchars($liveTreeUrl) ?>" target="_blank" class="btn-topbar-tree" title="Open your live family tree in a new tab">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:5px;"><path d="M12 22v-7"/><path d="M12 15a7 7 0 0 0 7-7c0-2-1.5-3.5-3.5-3.5A6 6 0 0 0 4 8c0 3.87 3.58 7 8 7z"/></svg><span>View Live Tree</span> ↗
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:5px;"><path d="M12 22v-7"/><path d="M12 15a7 7 0 0 0 7-7c0-2-1.5-3.5-3.5-3.5A6 6 0 0 0 4 8c0 3.87 3.58 7 8 7z"/></svg><span><?= ft_e('View Live Tree') ?></span> ↗
                 </a>
                 <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Toggle theme">
                     <svg id="themeIcon" viewBox="0 0 24 24" width="16" height="16"></svg>
@@ -376,11 +380,11 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
                         <button class="btn btn-primary"
                                 onclick="document.getElementById('welcomeBanner').style.display='none'; showPage('members'); setTimeout(()=>document.getElementById('newMemberBtn')?.click(),200);">
-                            + Add First Member
+                            <?= ft_e('+ Add First Member') ?>
                         </button>
                         <button class="btn btn-ghost"
                                 onclick="document.getElementById('welcomeBanner').style.display='none';">
-                            Dismiss
+                            <?= ft_e('Dismiss') ?>
                         </button>
                     </div>
                 </div>
@@ -390,8 +394,8 @@ document.getElementById('loginForm').addEventListener('submit', function () {
             <!-- ── DASHBOARD PAGE ─────────────────────────────────── -->
             <div class="admin-page active" id="pageDashboard">
                 <div class="page-header">
-                    <h2>Dashboard</h2>
-                    <p>Overview of your family tree</p>
+                    <h2><?= ft_e('Dashboard') ?></h2>
+                    <p><?= ft_e('Overview of your family tree') ?></p>
                 </div>
 
                 <!-- Stats -->
@@ -423,7 +427,7 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                             </div>
                         </div>
                         <div class="stat-value" id="statMedia"><span class="sk" aria-hidden="true"></span></div>
-                        <div class="stat-label">Photos &amp; Media</div>
+                        <div class="stat-label"><?= ft_e('Photos & Media') ?></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-card-top">
@@ -442,8 +446,8 @@ document.getElementById('loginForm').addEventListener('submit', function () {
                     <!-- Recent Activity -->
                     <div class="card">
                         <div class="card-header">
-                            <h3>Recent Activity</h3>
-                            <button class="btn btn-ghost btn-sm" onclick="showPage('activity')">View all</button>
+                            <h3><?= ft_e('Recent Activity') ?></h3>
+                            <button class="btn btn-ghost btn-sm" onclick="showPage('activity')"><?= ft_e('View all') ?></button>
                         </div>
                         <div class="card-body">
                             <div id="dashActivity" data-sk="rows" data-n="5"></div>
@@ -499,15 +503,15 @@ document.getElementById('loginForm').addEventListener('submit', function () {
             <!-- ── ACTIVITY LOG PAGE ──────────────────────────────── -->
             <div class="admin-page" id="pageActivity">
                 <div class="page-header-row">
-                    <h2>Activity Log</h2>
+                    <h2><?= ft_e('Activity Log') ?></h2>
                 </div>
                 <div class="card">
                     <div class="card-header" style="padding-bottom:14px;">
-                        <h3>All Actions</h3>
+                        <h3><?= ft_e('All Actions') ?></h3>
                         <div class="toolbar" style="margin:0;">
                             <div class="search-box" style="max-width:240px;">
                                 <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2"/></svg>
-                                <input type="text" id="activitySearch" placeholder="Filter by action..." oninput="filterActivity()">
+                                <input type="text" id="activitySearch" placeholder="<?= ft_e('Filter by action...') ?>" oninput="filterActivity()">
                             </div>
                             <select class="form-control" id="activityFilter" style="width:150px;" onchange="filterActivity()">
                                 <option value="">All types</option>
@@ -605,7 +609,7 @@ function showPage(page) {
     });
 
     var titleEl = document.getElementById('topBarTitle');
-    if (titleEl) titleEl.textContent = titles[page] || page;
+    if (titleEl) titleEl.textContent = ftT(titles[page] || page);
 
     // Close mobile sidebar
     document.getElementById('sidebar')?.classList.remove('sb-open');

@@ -4,10 +4,12 @@
  * Phase 3: Privacy & Visibility Settings Tab
  * Included by admin/index.php inside the logged-in section.
  */
+
+require_once __DIR__ . '/../includes/i18n.php';
 ?>
 <div id="settingsTab" class="tab-content">
 <div class="page-title-bar" style="margin-bottom:20px;">
-    <h2>Tree Settings</h2>
+    <h2><?= ft_e('Tree Settings') ?></h2>
 </div>
 
   <div class="settings-wrap">
@@ -16,7 +18,7 @@
     <section class="settings-card" id="visibilitySection">
       <h2 class="settings-heading">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px;vertical-align:-3px;"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-        Tree Visibility
+        <?= ft_e("Tree Visibility") ?>
       </h2>
       <p class="settings-desc">Controls who can access your family tree at its public URL.</p>
 
@@ -29,7 +31,7 @@
             </svg>
           </span>
           <span class="vis-body">
-            <strong>Public</strong>
+            <strong><?= ft_e('Public') ?></strong>
             <small>Anyone with the link can view. Search engines may list it.</small>
           </span>
         </label>
@@ -41,7 +43,7 @@
             </svg>
           </span>
           <span class="vis-body">
-            <strong>Unlisted</strong>
+            <strong><?= ft_e('Unlisted') ?></strong>
             <small>Anyone with the link can view. Kept out of search engines.</small>
           </span>
         </label>
@@ -54,7 +56,7 @@
             </svg>
           </span>
           <span class="vis-body">
-            <strong>Private</strong>
+            <strong><?= ft_e('Private') ?></strong>
             <small>Members only. Public visitors see an access-denied page.</small>
           </span>
         </label>
@@ -68,8 +70,8 @@
         Per-Field Privacy
       </h2>
       <p class="settings-desc">
-        Choose what information is visible to the public. <strong>Members</strong> = logged-in
-        admins only. <strong>Private</strong> = owner only (hidden from everyone else).
+        Choose what information is visible to the public. <strong><?= ft_e('Members') ?></strong> = logged-in
+        admins only. <strong><?= ft_e('Private') ?></strong> = owner only (hidden from everyone else).
       </p>
       <p class="settings-note">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -83,9 +85,9 @@
           <thead>
             <tr>
               <th>Field</th>
-              <th>Public</th>
+              <th><?= ft_e('Public') ?></th>
               <th>Members only</th>
-              <th>Private</th>
+              <th><?= ft_e('Private') ?></th>
             </tr>
           </thead>
           <tbody id="fieldPrivacyBody" data-sk="table" data-n="6">
@@ -105,7 +107,7 @@
         For members marked as <strong>alive</strong>, sensitive fields (Date of Birth, Birth Location,
         Current Location, Social Media) are automatically hidden from the public tree — even
         if your per-field settings above say "Public". This follows GDPR and privacy best
-        practices. You can override this per-member in the <strong>Members</strong> tab by
+        practices. You can override this per-member in the <strong><?= ft_e('Members') ?></strong> tab by
         enabling "Privacy Override (Consented)" on their record.
       </p>
     </section>
@@ -113,7 +115,7 @@
     <!-- ── Save button ──────────────────────────────────────────── -->
     <div class="settings-actions">
       <button type="button" class="btn btn-primary" id="saveSettingsBtn" onclick="savePrivacySettings()">
-        Save Settings
+        <?= ft_e('Save Settings') ?>
       </button>
       <span id="settingsSaveMsg" style="margin-left:14px;font-size:13px;color:var(--green);display:none;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Saved
@@ -195,17 +197,17 @@
         Where your family's data lives
       </h2>
       <p class="settings-desc">
-        Your members, photos and tags can live in FamilyTree's database or in a place you own.
+        <?= ft_e("Your members, photos and tags can live in FamilyTree's database or in a place you own.") ?>
         Accounts and this tree's link stay here either way. Switch any time; moving copies the data across and keeps every id.
       </p>
       <p class="dh-status" id="dhStatus" aria-busy="true"><span class="sk sk-line w60" aria-hidden="true"></span></p>
       <div class="dh-kinds" id="dhKinds"></div>
       <div class="dh-form" id="dhForm"></div>
       <div class="dh-actions" id="dhActions">
-        <label class="dh-check" id="dhCopyWrap"><input type="checkbox" id="dhCopy" checked> Copy the current data into the new home</label>
+        <label class="dh-check" id="dhCopyWrap"><input type="checkbox" id="dhCopy" checked> <?= ft_e("Copy the current data into the new home") ?></label>
         <div class="dh-btns">
           <button type="button" class="btn btn-soft" id="dhTestBtn" onclick="dhTest()">Test</button>
-          <button type="button" class="btn btn-soft" id="dhSetupBtn" onclick="dhSetup()">Set up</button>
+          <button type="button" class="btn btn-soft" id="dhSetupBtn" onclick="dhSetup()"><?= ft_e("Set up") ?></button>
           <button type="button" class="btn btn-primary" id="dhSaveBtn" onclick="dhSave()">Switch to this</button>
         </div>
         <span class="dh-msg" id="dhMsg"></span>

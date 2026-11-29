@@ -56,7 +56,7 @@ function setRowText(rowSpanId, value) {
 function setRowLabel(rowSpanId, count, one, many) {
   const span = document.getElementById(rowSpanId);
   const label = span && span.closest('.member-panel-row') && span.closest('.member-panel-row').querySelector('.mp-label');
-  if (label) label.textContent = count === 1 ? one : many;
+  if (label) label.textContent = ftT(count === 1 ? one : many);
 }
 
 function setRowHTML(rowSpanId, html) {

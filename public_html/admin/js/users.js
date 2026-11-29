@@ -111,13 +111,13 @@ function startNewUser() {
     if (idEl) idEl.value = '';
     const title = document.getElementById('userFormTitle');
     const sub = document.getElementById('userFormSubtitle');
-    if (title) title.textContent = 'Add User';
+    if (title) title.textContent = ftT("Add User");
     if (sub) sub.textContent = '';
     const delBtn = document.getElementById('deleteUserBtn');
     if (delBtn) delBtn.style.display = 'none';
     const help = document.getElementById('userPasswordHelp');
     if (help) {
-        help.textContent = 'For new users this is required. For existing users, fill only to change password.';
+        help.textContent = ftT("For new users this is required. For existing users, fill only to change password.");
     }
 }
 
@@ -151,7 +151,7 @@ function fillUserForm(u) {
 
     const title = document.getElementById('userFormTitle');
     const sub = document.getElementById('userFormSubtitle');
-    if (title) title.textContent = 'Edit User';
+    if (title) title.textContent = ftT("Edit User");
     if (sub) sub.textContent = 'ID: ' + u.id;
 
     const delBtn = document.getElementById('deleteUserBtn');
@@ -159,7 +159,7 @@ function fillUserForm(u) {
 
     const help = document.getElementById('userPasswordHelp');
     if (help) {
-        help.textContent = 'Leave blank to keep current password. Fill to set a new password.';
+        help.textContent = ftT("Leave blank to keep current password. Fill to set a new password.");
     }
 }
 

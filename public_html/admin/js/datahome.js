@@ -3,7 +3,7 @@
  * Talks to datahome-api.php. Secrets are never echoed back; blank means "keep".
  */
 const DH_KINDS = {
-    here:     { label: 'FamilyTree’s database', note: 'Nothing to set up. Your data lives with this site.' },
+    here:     { label: ftT('FamilyTree’s database'), note: ftT('Nothing to set up. Your data lives with this site.') },
     mysql:    { label: 'My own MySQL / MariaDB', note: 'Any host you control, including free tiers (Aiven, PlanetScale, your hosting plan).' },
     pgsql:    { label: 'My own Postgres', note: 'Neon, Supabase and others have free tiers.' },
     sqlite:   { label: 'A SQLite file on this server', note: 'One file inside the storage folder. Good for a self-hosted single family.' },
@@ -68,7 +68,7 @@ function dhPick(kind, silent) {
     document.getElementById('dhActions').style.display = kind === 'here' && same ? 'none' : '';
     document.getElementById('dhSetupBtn').style.display = kind === 'here' ? 'none' : '';
     document.getElementById('dhTestBtn').style.display = kind === 'here' ? 'none' : '';
-    document.getElementById('dhSaveBtn').textContent = kind === 'here' ? 'Move back to FamilyTree’s database' : (same ? 'Save changes' : 'Switch to this');
+    document.getElementById('dhSaveBtn').textContent = ftT(kind === 'here' ? 'Move back to FamilyTree’s database' : (same ? 'Save changes' : 'Switch to this'));
     document.getElementById('dhCopyWrap').style.display = same ? 'none' : '';
     if (!silent) dhMsg('', null);
 }
@@ -108,7 +108,7 @@ async function dhSave() {
     const kind = _dh.pick || _dh.kind;
     const copy = document.getElementById('dhCopy').checked;
     if (kind !== _dh.kind && !confirm(copy
-        ? 'Copy everything to the new home and switch? The old copy stays where it is.'
+        ? ftT('Copy everything to the new home and switch? The old copy stays where it is.')
         : 'Switch without copying? The tree will show whatever the new home already holds.')) return;
     dhMsg('Saving…', null);
     const d = kind === 'here' ? await dhCall('reset', { copy }) : await dhCall('save', { copy });
